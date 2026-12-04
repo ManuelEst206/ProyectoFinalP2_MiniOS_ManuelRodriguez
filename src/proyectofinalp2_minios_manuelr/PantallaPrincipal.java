@@ -31,6 +31,14 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         setTitle("Mini OS - sin sesion");
     }
 
+    private Usuario buscarUsuario(String nombre){
+        for(Usuario u : usuario){
+            if(u.getNombre().equalsIgnoreCase(nombre)){
+                return u;
+            }
+        }
+        return null;
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -94,8 +102,18 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         jLabel2.setText("Contraseña:");
 
         btnAceptarLogin.setText("Aceptar");
+        btnAceptarLogin.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnAceptarLoginMouseClicked(evt);
+            }
+        });
 
         btnCancelarLogin.setText("Cancelar");
+        btnCancelarLogin.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnCancelarLoginMouseClicked(evt);
+            }
+        });
 
         javax.swing.GroupLayout dlgLoginLayout = new javax.swing.GroupLayout(dlgLogin.getContentPane());
         dlgLogin.getContentPane().setLayout(dlgLoginLayout);
@@ -107,9 +125,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
                         .addGap(236, 236, 236)
                         .addGroup(dlgLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel2)
-                            .addGroup(dlgLoginLayout.createSequentialGroup()
-                                .addComponent(jLabel1)
-                                .addGap(20, 20, 20)))
+                            .addComponent(jLabel1))
                         .addGap(18, 18, 18)
                         .addGroup(dlgLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(txtUsuarioLogin)
@@ -147,8 +163,18 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         jLabel4.setText("Contraseña:");
 
         btnCrear.setText("Crear");
+        btnCrear.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnCrearMouseClicked(evt);
+            }
+        });
 
         btnCancelarCrear.setText("Cancelar");
+        btnCancelarCrear.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnCancelarCrearMouseClicked(evt);
+            }
+        });
 
         jLabel5.setText("Tipo:");
 
@@ -263,7 +289,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private void btnArchivosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnArchivosActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnArchivosActionPerformed
-
+//Esto permite que se pueda cambiar el color del fondo
     private void colorFondoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_colorFondoActionPerformed
         java.awt.Color elegido = javax.swing.JColorChooser.showDialog(this, "Seleccione un color", lblFondo.getBackground());
         if(elegido != null){
@@ -272,24 +298,51 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_colorFondoActionPerformed
 
     private void miCrearCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miCrearCuentaActionPerformed
-        JOptionPane.showMessageDialog(this, "Aqui se creara la cuenta!");
+        if(usuarioActual == null || usuarioActual.gettipo() != 0){
+            JOptionPane.showMessageDialog(this, "Solo un administrador puede crear usuarios.");
+            return;
+        }
+        txtNuevoUsuario.setText("");
+        pwdNuevo.setText("");
+        cmbTipo.setSelectedIndex(0);
+        dlgCrearUsuario.setSize(580, 360);
+        dlgCrearUsuario.setLocationRelativeTo(this);
+        dlgCrearUsuario.setVisible(true);
     }//GEN-LAST:event_miCrearCuentaActionPerformed
 
     private void miIniciarCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miIniciarCuentaActionPerformed
-        JOptionPane.showMessageDialog(this, "Aqui se iniciara cuenta!");
+        if(usuarioActual != null){
+            JOptionPane.showMessageDialog(this, "Ya hay una sesión iniciada.");
+            return;
+        }
+        txtUsuarioLogin.setText("");
+        pwdLogin.setText("");
+        dlgLogin.setSize(520, 320);
+        dlgLogin.setLocationRelativeTo(this);
+        dlgLogin.setVisible(true);
     }//GEN-LAST:event_miIniciarCuentaActionPerformed
 
     private void miCerrarCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miCerrarCuentaActionPerformed
-        JOptionPane.showMessageDialog(this, "Aqui se cerrara la cuenta!");
+        if(usuarioActual == null){
+            JOptionPane.showMessageDialog(this, "No hay ninguna sesión iniciada.");
+            return;
+        }
+        usuarioActual = null;
+        setTitle("Mini OS - sin sesión");
+        txtUsuarioLogin.setText("");
+        pwdLogin.setText("");
+        dlgLogin.setSize(520, 320);
+        dlgLogin.setLocationRelativeTo(this);
+        dlgLogin.setVisible(true);
     }//GEN-LAST:event_miCerrarCuentaActionPerformed
-
+// Este permite personalizar el color de la barra del menu
     private void colorBarraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_colorBarraActionPerformed
         java.awt.Color elegido = javax.swing.JColorChooser.showDialog(this, "Seleccione un color", mbrPrincipal.getBackground());
         if(elegido != null){
             mbrPrincipal.setBackground(elegido);
         }
     }//GEN-LAST:event_colorBarraActionPerformed
-
+//Abre un popup para personalizar la barra y el fondo.
     private void lblFondoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblFondoMouseClicked
         if (evt.getButton() == MouseEvent.BUTTON1) {
             System.out.println("IZQ");
@@ -306,6 +359,46 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private void pwdNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pwdNuevoActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_pwdNuevoActionPerformed
+
+    private void btnAceptarLoginMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnAceptarLoginMouseClicked
+        String nombre = txtUsuarioLogin.getText().trim();
+        String contrasena = new String(pwdLogin.getPassword());
+        
+        Usuario u = buscarUsuario(nombre);
+        if( u != null && u.getContrasena().equals(contrasena)){
+            usuarioActual = u;
+            setTitle("Mini OS - " + u.getNombre());
+            dlgLogin.setVisible(false);
+            JOptionPane.showMessageDialog(this, "¡Bienvenido, " + u.getNombre() + "!");
+        }else{
+            JOptionPane.showMessageDialog(dlgLogin, "Usuario o contraseña incorrectos.");
+        }
+    }//GEN-LAST:event_btnAceptarLoginMouseClicked
+
+    private void btnCancelarLoginMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnCancelarLoginMouseClicked
+        dlgLogin.setVisible(false);
+    }//GEN-LAST:event_btnCancelarLoginMouseClicked
+
+    private void btnCrearMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnCrearMouseClicked
+        String nombre = txtNuevoUsuario.getText().trim();
+        String contrasena = new String(pwdNuevo.getPassword());
+        
+        if(nombre.isEmpty() || contrasena.isEmpty()){
+            JOptionPane.showMessageDialog(dlgCrearUsuario, "Llena el usuario y la contraseña.");
+            return;
+        }
+        if(buscarUsuario(nombre) != null){
+            JOptionPane.showMessageDialog(dlgCrearUsuario, "Ese usuario ya existe.");
+            return;
+        }
+        usuario.add(new Usuario(nombre, contrasena, cmbTipo.getSelectedIndex()));
+        dlgCrearUsuario.setVisible(false);
+        JOptionPane.showMessageDialog(this, "Usuario creado exitosamente.");
+    }//GEN-LAST:event_btnCrearMouseClicked
+
+    private void btnCancelarCrearMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnCancelarCrearMouseClicked
+        dlgCrearUsuario.setVisible(false);
+    }//GEN-LAST:event_btnCancelarCrearMouseClicked
 
     /**
      * @param args the command line arguments

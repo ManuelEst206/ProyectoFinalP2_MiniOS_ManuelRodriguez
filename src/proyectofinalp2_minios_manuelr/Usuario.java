@@ -23,11 +23,11 @@ public class Usuario {
         return nombre;
     }
 
-    public String getApellido() {
+    public String getContrasena() {
         return contrasena;
     }
 
-    public int getAcceso() {
+    public int gettipo() {
         return tipo;
     }
 
@@ -35,11 +35,11 @@ public class Usuario {
         this.nombre = nombre;
     }
 
-    public void setApellido(String contrasena) {
+    public void setContrasena(String contrasena) {
         this.contrasena = contrasena;
     }
 
-    public void setAcceso(int tipo) {
+    public void setTipo(int tipo) {
         this.tipo = tipo;
     }
 
