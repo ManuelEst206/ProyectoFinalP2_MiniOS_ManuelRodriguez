@@ -5,6 +5,8 @@
 package proyectofinalp2_minios_manuelr;
 
 import java.awt.Color;
+import java.awt.event.MouseEvent;
+import java.util.ArrayList;
 import javax.swing.JOptionPane;
 
 /**
@@ -14,13 +16,19 @@ import javax.swing.JOptionPane;
 public class PantallaPrincipal extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PantallaPrincipal.class.getName());
-
+    ArrayList<Usuario> usuario;
+    Usuario usuarioActual;
     /**
      * Creates new form PantallaPrincipal
      */
     public PantallaPrincipal() {
         initComponents();
         setLocationRelativeTo(null);
+        
+        usuario = new ArrayList<Usuario>();
+        usuario.add(new Usuario("Manuel", "1234", 0));
+        usuarioActual = null;
+        setTitle("Mini OS - sin sesion");
     }
 
     /**
@@ -37,6 +45,22 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         colorBarra = new javax.swing.JMenuItem();
         fuente = new javax.swing.JMenuItem();
         imagenFondo = new javax.swing.JMenuItem();
+        dlgLogin = new javax.swing.JDialog();
+        jLabel1 = new javax.swing.JLabel();
+        txtUsuarioLogin = new javax.swing.JTextField();
+        jLabel2 = new javax.swing.JLabel();
+        pwdLogin = new javax.swing.JPasswordField();
+        btnAceptarLogin = new javax.swing.JButton();
+        btnCancelarLogin = new javax.swing.JButton();
+        dlgCrearUsuario = new javax.swing.JDialog();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        btnCrear = new javax.swing.JButton();
+        btnCancelarCrear = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
+        cmbTipo = new javax.swing.JComboBox<>();
+        txtNuevoUsuario = new javax.swing.JTextField();
+        pwdNuevo = new javax.swing.JPasswordField();
         pnlEscritorio = new javax.swing.JPanel();
         btnArchivos = new javax.swing.JButton();
         btnEditor = new javax.swing.JButton();
@@ -48,11 +72,12 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         miCerrarCuenta = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
 
-        colorFondo.setText("jMenuItem1");
+        colorFondo.setText("Color de fondo");
         colorFondo.addActionListener(this::colorFondoActionPerformed);
         popPersonalizar.add(colorFondo);
 
-        colorBarra.setText("jMenuItem2");
+        colorBarra.setText("Color de barra");
+        colorBarra.addActionListener(this::colorBarraActionPerformed);
         popPersonalizar.add(colorBarra);
 
         fuente.setText("jMenuItem3");
@@ -60,6 +85,117 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
         imagenFondo.setText("jMenuItem4");
         popPersonalizar.add(imagenFondo);
+
+        dlgLogin.setTitle("Login");
+        dlgLogin.setModal(true);
+
+        jLabel1.setText("Usuario:");
+
+        jLabel2.setText("Contraseña:");
+
+        btnAceptarLogin.setText("Aceptar");
+
+        btnCancelarLogin.setText("Cancelar");
+
+        javax.swing.GroupLayout dlgLoginLayout = new javax.swing.GroupLayout(dlgLogin.getContentPane());
+        dlgLogin.getContentPane().setLayout(dlgLoginLayout);
+        dlgLoginLayout.setHorizontalGroup(
+            dlgLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dlgLoginLayout.createSequentialGroup()
+                .addGroup(dlgLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(dlgLoginLayout.createSequentialGroup()
+                        .addGap(236, 236, 236)
+                        .addGroup(dlgLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel2)
+                            .addGroup(dlgLoginLayout.createSequentialGroup()
+                                .addComponent(jLabel1)
+                                .addGap(20, 20, 20)))
+                        .addGap(18, 18, 18)
+                        .addGroup(dlgLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(txtUsuarioLogin)
+                            .addComponent(pwdLogin, javax.swing.GroupLayout.DEFAULT_SIZE, 145, Short.MAX_VALUE)))
+                    .addGroup(dlgLoginLayout.createSequentialGroup()
+                        .addGap(351, 351, 351)
+                        .addGroup(dlgLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnCancelarLogin)
+                            .addComponent(btnAceptarLogin))))
+                .addContainerGap(439, Short.MAX_VALUE))
+        );
+        dlgLoginLayout.setVerticalGroup(
+            dlgLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dlgLoginLayout.createSequentialGroup()
+                .addGap(65, 65, 65)
+                .addGroup(dlgLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(txtUsuarioLogin, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(dlgLoginLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(pwdLogin, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(btnAceptarLogin)
+                .addGap(18, 18, 18)
+                .addComponent(btnCancelarLogin)
+                .addContainerGap(381, Short.MAX_VALUE))
+        );
+
+        dlgCrearUsuario.setTitle("Crear Usuario");
+        dlgCrearUsuario.setModal(true);
+
+        jLabel3.setText("Nuevo Usuario:");
+
+        jLabel4.setText("Contraseña:");
+
+        btnCrear.setText("Crear");
+
+        btnCancelarCrear.setText("Cancelar");
+
+        jLabel5.setText("Tipo:");
+
+        cmbTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Administrador", "Invitado" }));
+
+        pwdNuevo.addActionListener(this::pwdNuevoActionPerformed);
+
+        javax.swing.GroupLayout dlgCrearUsuarioLayout = new javax.swing.GroupLayout(dlgCrearUsuario.getContentPane());
+        dlgCrearUsuario.getContentPane().setLayout(dlgCrearUsuarioLayout);
+        dlgCrearUsuarioLayout.setHorizontalGroup(
+            dlgCrearUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dlgCrearUsuarioLayout.createSequentialGroup()
+                .addGap(235, 235, 235)
+                .addGroup(dlgCrearUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel3)
+                    .addComponent(jLabel4)
+                    .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(58, 58, 58)
+                .addGroup(dlgCrearUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(btnCancelarCrear)
+                    .addComponent(btnCrear)
+                    .addComponent(pwdNuevo)
+                    .addComponent(txtNuevoUsuario)
+                    .addComponent(cmbTipo, 0, 144, Short.MAX_VALUE))
+                .addContainerGap(383, Short.MAX_VALUE))
+        );
+        dlgCrearUsuarioLayout.setVerticalGroup(
+            dlgCrearUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dlgCrearUsuarioLayout.createSequentialGroup()
+                .addGap(60, 60, 60)
+                .addGroup(dlgCrearUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3)
+                    .addComponent(txtNuevoUsuario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(dlgCrearUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(pwdNuevo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(dlgCrearUsuarioLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel5)
+                    .addComponent(cmbTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(33, 33, 33)
+                .addComponent(btnCrear)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnCancelarCrear)
+                .addContainerGap(327, Short.MAX_VALUE))
+        );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -69,13 +205,18 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
         btnArchivos.setText("Archivos");
         btnArchivos.addActionListener(this::btnArchivosActionPerformed);
-        pnlEscritorio.add(btnArchivos, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 190, 70, 70));
+        pnlEscritorio.add(btnArchivos, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 130, 70, 70));
 
         btnEditor.setText("Editor");
-        pnlEscritorio.add(btnEditor, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 90, 70, 70));
+        pnlEscritorio.add(btnEditor, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 70, 70));
 
         lblFondo.setComponentPopupMenu(popPersonalizar);
         lblFondo.setOpaque(true);
+        lblFondo.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblFondoMouseClicked(evt);
+            }
+        });
         pnlEscritorio.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 890, 590));
 
         miCuenta.setText("Cuenta");
@@ -142,6 +283,30 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(this, "Aqui se cerrara la cuenta!");
     }//GEN-LAST:event_miCerrarCuentaActionPerformed
 
+    private void colorBarraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_colorBarraActionPerformed
+        java.awt.Color elegido = javax.swing.JColorChooser.showDialog(this, "Seleccione un color", mbrPrincipal.getBackground());
+        if(elegido != null){
+            mbrPrincipal.setBackground(elegido);
+        }
+    }//GEN-LAST:event_colorBarraActionPerformed
+
+    private void lblFondoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblFondoMouseClicked
+        if (evt.getButton() == MouseEvent.BUTTON1) {
+            System.out.println("IZQ");
+        } else if (evt.getButton() == MouseEvent.BUTTON2) {
+            System.out.println("SCROLL");
+        } else if (evt.getButton() == MouseEvent.BUTTON3) {
+            System.out.println("DERECHO");
+            int x = evt.getX();
+            int y = evt.getY();
+            popPersonalizar.show(lblFondo, x, y);
+        }
+    }//GEN-LAST:event_lblFondoMouseClicked
+
+    private void pwdNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pwdNuevoActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_pwdNuevoActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -151,16 +316,16 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
          */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
+//        try {
+//            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+//                if ("Nimbus".equals(info.getName())) {
+//                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+//                    break;
+//                }
+//            }
+//        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+//            logger.log(java.util.logging.Level.SEVERE, null, ex);
+//        }
         //</editor-fold>
 
         /* Create and display the form */
@@ -168,12 +333,24 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAceptarLogin;
     private javax.swing.JButton btnArchivos;
+    private javax.swing.JButton btnCancelarCrear;
+    private javax.swing.JButton btnCancelarLogin;
+    private javax.swing.JButton btnCrear;
     private javax.swing.JButton btnEditor;
+    private javax.swing.JComboBox<String> cmbTipo;
     private javax.swing.JMenuItem colorBarra;
     private javax.swing.JMenuItem colorFondo;
+    private javax.swing.JDialog dlgCrearUsuario;
+    private javax.swing.JDialog dlgLogin;
     private javax.swing.JMenuItem fuente;
     private javax.swing.JMenuItem imagenFondo;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JLabel lblFondo;
     private javax.swing.JMenuBar mbrPrincipal;
@@ -183,5 +360,9 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem miIniciarCuenta;
     private javax.swing.JPanel pnlEscritorio;
     private javax.swing.JPopupMenu popPersonalizar;
+    private javax.swing.JPasswordField pwdLogin;
+    private javax.swing.JPasswordField pwdNuevo;
+    private javax.swing.JTextField txtNuevoUsuario;
+    private javax.swing.JTextField txtUsuarioLogin;
     // End of variables declaration//GEN-END:variables
 }
