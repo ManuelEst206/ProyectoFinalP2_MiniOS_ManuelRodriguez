@@ -27,7 +27,7 @@ public class Usuario {
         return contrasena;
     }
 
-    public int gettipo() {
+    public int getTipo() {
         return tipo;
     }
 
