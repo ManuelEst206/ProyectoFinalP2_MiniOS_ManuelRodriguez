@@ -247,9 +247,12 @@
       <Layout>
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
-              <Group type="102" alignment="0" attributes="0">
+              <Group type="102" attributes="0">
                   <EmptySpace max="-2" attributes="0"/>
-                  <Component id="jScrollPane1" pref="888" max="32767" attributes="0"/>
+                  <Group type="103" groupAlignment="0" attributes="0">
+                      <Component id="jScrollPane1" alignment="1" max="32767" attributes="0"/>
+                      <Component id="pnlHerramientas" alignment="0" max="32767" attributes="0"/>
+                  </Group>
                   <EmptySpace max="-2" attributes="0"/>
               </Group>
           </Group>
@@ -258,8 +261,10 @@
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
                   <EmptySpace max="-2" attributes="0"/>
-                  <Component id="jScrollPane1" pref="588" max="32767" attributes="0"/>
+                  <Component id="pnlHerramientas" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
+                  <Component id="jScrollPane1" min="-2" pref="469" max="-2" attributes="0"/>
+                  <EmptySpace pref="45" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -278,6 +283,151 @@
                 <Property name="lineWrap" type="boolean" value="true"/>
                 <Property name="rows" type="int" value="5"/>
                 <Property name="wrapStyleWord" type="boolean" value="true"/>
+              </Properties>
+            </Component>
+          </SubComponents>
+        </Container>
+        <Container class="javax.swing.JPanel" name="pnlHerramientas">
+
+          <Layout>
+            <DimensionLayout dim="0">
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" attributes="0">
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Component id="btnNuevoEditor" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnAbrirEditor" alignment="0" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnGuardarEditor" alignment="0" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <EmptySpace min="-2" pref="34" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="1" max="-2" attributes="0">
+                          <Group type="102" attributes="0">
+                              <Component id="cmbFuenteEditor" min="-2" max="-2" attributes="0"/>
+                              <EmptySpace min="-2" pref="174" max="-2" attributes="0"/>
+                          </Group>
+                          <Group type="102" alignment="1" attributes="0">
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="cmbTamanoEditor" min="-2" max="-2" attributes="0"/>
+                                  <Component id="rbNormalEditor" min="-2" pref="100" max="-2" attributes="0"/>
+                              </Group>
+                              <EmptySpace max="32767" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="btnColorLetraEditor" min="-2" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" attributes="0">
+                                      <Component id="rbNegritaEditor" alignment="1" min="-2" pref="100" max="-2" attributes="0"/>
+                                      <Component id="rbCursivaEditor" alignment="1" min="-2" pref="100" max="-2" attributes="0"/>
+                                  </Group>
+                              </Group>
+                          </Group>
+                      </Group>
+                      <EmptySpace min="-2" pref="39" max="-2" attributes="0"/>
+                      <Component id="btnColorFondoEditor" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace pref="288" max="32767" attributes="0"/>
+                  </Group>
+              </Group>
+            </DimensionLayout>
+            <DimensionLayout dim="1">
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" alignment="0" attributes="0">
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="0" attributes="0">
+                          <Group type="102" attributes="0">
+                              <Group type="103" groupAlignment="3" attributes="0">
+                                  <Component id="btnNuevoEditor" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="cmbFuenteEditor" alignment="3" min="-2" max="-2" attributes="0"/>
+                              </Group>
+                              <EmptySpace max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="3" attributes="0">
+                                  <Component id="btnAbrirEditor" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="cmbTamanoEditor" alignment="3" min="-2" max="-2" attributes="0"/>
+                                  <Component id="rbCursivaEditor" alignment="3" min="-2" max="-2" attributes="0"/>
+                              </Group>
+                          </Group>
+                          <Group type="103" alignment="0" groupAlignment="3" attributes="0">
+                              <Component id="rbNegritaEditor" alignment="3" min="-2" max="-2" attributes="0"/>
+                              <Component id="btnColorFondoEditor" alignment="3" min="-2" max="-2" attributes="0"/>
+                          </Group>
+                      </Group>
+                      <EmptySpace pref="7" max="32767" attributes="0"/>
+                      <Group type="103" groupAlignment="3" attributes="0">
+                          <Component id="btnGuardarEditor" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="rbNormalEditor" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="btnColorLetraEditor" alignment="3" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                  </Group>
+              </Group>
+            </DimensionLayout>
+          </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JButton" name="btnGuardarEditor">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Guardar editor"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnAbrirEditor">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Abrir editor"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnNuevoEditor">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Nuevo editor"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JComboBox" name="cmbFuenteEditor">
+              <Properties>
+                <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                  <StringArray count="4">
+                    <StringItem index="0" value="Arial"/>
+                    <StringItem index="1" value="Courier New"/>
+                    <StringItem index="2" value="Times New Roman"/>
+                    <StringItem index="3" value="Verdana"/>
+                  </StringArray>
+                </Property>
+              </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+              </AuxValues>
+            </Component>
+            <Component class="javax.swing.JComboBox" name="cmbTamanoEditor">
+              <Properties>
+                <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+                  <StringArray count="5">
+                    <StringItem index="0" value="12"/>
+                    <StringItem index="1" value="14"/>
+                    <StringItem index="2" value="16"/>
+                    <StringItem index="3" value="18"/>
+                    <StringItem index="4" value="24"/>
+                  </StringArray>
+                </Property>
+              </Properties>
+              <AuxValues>
+                <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+              </AuxValues>
+            </Component>
+            <Component class="javax.swing.JRadioButton" name="rbNormalEditor">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Normal Editor"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JRadioButton" name="rbCursivaEditor">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Cursiva editor"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JRadioButton" name="rbNegritaEditor">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Negrita editor"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnColorLetraEditor">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Color letra"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="btnColorFondoEditor">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Color fondo"/>
               </Properties>
             </Component>
           </SubComponents>
