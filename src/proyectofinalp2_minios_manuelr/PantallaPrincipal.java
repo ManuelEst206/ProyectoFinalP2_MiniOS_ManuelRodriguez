@@ -5,149 +5,227 @@
 package proyectofinalp2_minios_manuelr;
 
 import java.awt.Color;
+import java.awt.Font;
 import java.awt.event.MouseEvent;
+import java.awt.Image;
+import javax.swing.ImageIcon;
 import java.io.*;
+import javax.swing.Timer;
 import java.util.ArrayList;
+import javax.swing.JColorChooser;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import java.awt.event.ActionEvent;
+import javax.swing.SwingUtilities;
 
 /**
  *
  * @author manu_
  */
 public class PantallaPrincipal extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PantallaPrincipal.class.getName());
     ArrayList<Usuario> usuario;
     Usuario usuarioActual;
     File archivoActual;
+    String rutaImagenFondo = "";
+    String fuenteNombre = "Arial";
+    int fuenteEstilo = Font.PLAIN;
+    int fuenteTamano = 12;
+    Color fuenteColor = Color.WHITE;
+    Color colorFondoDefecto;
+    Color colorBarraDefecto;
+
     /**
      * Creates new form PantallaPrincipal
      */
     public PantallaPrincipal() {
         initComponents();
         setLocationRelativeTo(null);
-        
+        colorFondoDefecto = lblFondo.getBackground();
+        colorBarraDefecto = mbrPrincipal.getBackground();
+
         usuario = new ArrayList<Usuario>();
         usuario.add(new Usuario("Manuel", "1234", 0));
         usuarioActual = null;
         setTitle("Mini OS - sin sesion");
+        aplicarFuentePantalla();
     }
-    
+
     //metodos de ayuda o para acciones
-    
     //Simple metodo para revisar Usuarias y retorna el usuario buscado
-    private Usuario buscarUsuario(String nombre){
-        for(Usuario u : usuario){
-            if(u.getNombre().equalsIgnoreCase(nombre)){
+    private Usuario buscarUsuario(String nombre) {
+        for (Usuario u : usuario) {
+            if (u.getNombre().equalsIgnoreCase(nombre)) {
                 return u;
             }
         }
         return null;
     }
-    
+
     //Metodo simple para mostrar el Dialog del login
-    private void mostrarLogin(){
+    private void mostrarLogin() {
         txtUsuarioLogin.setText("");
         pwdLogin.setText("");
         dlgLogin.setSize(520, 320);
         dlgLogin.setLocationRelativeTo(this);
         dlgLogin.setVisible(true);
     }
-    
+
     //Este de aqui revisa si hay una sesion, opara
-    private boolean haySesion(){
-        if(usuarioActual == null){
+    private boolean haySesion() {
+        if (usuarioActual == null) {
             JOptionPane.showMessageDialog(this, "Inicia sesión primero.");
             return false;
         }
         return true;
     }
-    
+
     //Esto es para crear el jfile y que sean solo txt.
-    private JFileChooser crearSelectorTxt(){
+    private JFileChooser crearSelectorTxt() {
         JFileChooser fc = new JFileChooser();
         fc.setFileFilter(new FileNameExtensionFilter("Archivos de texto (*.txt)", "txt"));
         return fc;
     }
-    
+
     //Esta es la accion del boton limpiar.
-    private void limpiarEditor(){
+    private void limpiarEditor() {
         txaContenido.setText("");
         archivoActual = null;
         dlgEditorTexto.setTitle("Editor de texto");
     }
-    
-    
+
     //Aqui estan las dos acciones de los botones guardar y abrir del editor de texto
     //Usando el Filechooser para hacer esa funciond guardar y abrir archivos del sistema.
-    public void guardarArchivo(){
+    public void guardarArchivo() {
         File destino = archivoActual;
-        if(destino == null){
+        if (destino == null) {
             JFileChooser fc = crearSelectorTxt();
-            if(fc.showSaveDialog(dlgEditorTexto) != JFileChooser.APPROVE_OPTION){
+            if (fc.showSaveDialog(dlgEditorTexto) != JFileChooser.APPROVE_OPTION) {
                 return;
             }
             destino = fc.getSelectedFile();
-            if(!destino.getName().toLowerCase().endsWith(".txt")){
+            if (!destino.getName().toLowerCase().endsWith(".txt")) {
                 destino = new File(destino.getAbsolutePath() + ".txt");
             }
-            if(destino.exists()){
+            if (destino.exists()) {
                 int r = JOptionPane.showConfirmDialog(dlgEditorTexto, "El archivo ya existe. ¿Reemplazar?", "Confirmar", JOptionPane.YES_NO_OPTION);
-                if( r != JOptionPane.YES_OPTION){
+                if (r != JOptionPane.YES_OPTION) {
                     return;
                 }
             }
         }
-        try(FileWriter fw = new FileWriter(destino)){
+        try (FileWriter fw = new FileWriter(destino)) {
             fw.write(txaContenido.getText());
             archivoActual = destino;
             dlgEditorTexto.setTitle("Editor de texto - " + destino.getName());
             JOptionPane.showMessageDialog(dlgEditorTexto, "Archivo guardado.");
-        }catch(IOException ex){
+        } catch (IOException ex) {
             JOptionPane.showMessageDialog(dlgEditorTexto, "No se pudo guardar el archivo.");
         }
     }
-    
-    private void abrirArchivo(){
-        JFileChooser fc =  crearSelectorTxt();
-        if(fc.showOpenDialog(dlgEditorTexto) != JFileChooser.APPROVE_OPTION){
+
+    private void abrirArchivo() {
+        JFileChooser fc = crearSelectorTxt();
+        if (fc.showOpenDialog(dlgEditorTexto) != JFileChooser.APPROVE_OPTION) {
             return;
         }
         File archivo = fc.getSelectedFile();
-        try(BufferedReader br = new BufferedReader(new FileReader(archivo))){
+        try (BufferedReader br = new BufferedReader(new FileReader(archivo))) {
             StringBuilder sb = new StringBuilder();
             String linea;
-            while((linea = br.readLine()) != null){
+            while ((linea = br.readLine()) != null) {
                 sb.append(linea).append("\n");
             }
             txaContenido.setText(sb.toString());
             archivoActual = archivo;
             dlgEditorTexto.setTitle("Editor de texto - " + archivo.getName());
-        }catch(IOException ex){
+        } catch (IOException ex) {
             JOptionPane.showMessageDialog(dlgEditorTexto, "No se pudo abrir el archivo.");
         }
     }
-    
-    //Otra metodo que da la accion para aplicar las fuentes con los botones
-    private void aplicarFuenteEditor(){
+
+    //Otros metodos que dan la accion para aplicar las fuentes con los botones
+    private void aplicarFuenteEditor() {
         String nombre = (String) cmbFuenteEditor.getSelectedItem();
         int tamano = Integer.parseInt((String) cmbTamanoEditor.getSelectedItem());
-        int estilo = java.awt.Font.PLAIN;
-        if(rbNegritaEditor.isSelected()){
-            estilo = java.awt.Font.BOLD;
+        int estilo = Font.PLAIN;
+        if (rbNegritaEditor.isSelected()) {
+            estilo = Font.BOLD;
+        } else if (rbCursivaEditor.isSelected()) {
+            estilo = Font.ITALIC;
         }
-        
-        txaContenido.setFont(new java.awt.Font(nombre, estilo, tamano) {
+
+        txaContenido.setFont(new Font(nombre, estilo, tamano) {
         });
     }
     
-    //Aun en proceso para las barras de Ligin y logout
-    private void mostrarCarga(String mensaje){
-        lblCargando.setText(mensaje);
+    private void aplicarFuentePantalla(){
+        Font f = new Font(fuenteNombre, fuenteEstilo, fuenteTamano);
+        
+        btnEditor.setFont(f);
+        btnArchivos.setFont(f);
+        miCuenta.setFont(f);
+        miCrearCuenta.setFont(f);
+        miIniciarCuenta.setFont(f);
+        miCerrarCuenta.setFont(f);
+        btnEditor.setForeground(fuenteColor);
+        btnArchivos.setForeground(fuenteColor);
+        miCuenta.setForeground(fuenteColor);
     }
     
+
+    //Aun en proceso para las barras de Ligin y logout
+    private void mostrarCarga(String mensaje) {
+        lblCargando.setText(mensaje);
+        pgbCarga.setValue(0);
+
+        Thread hilo = new Thread(() ->{
+            for (int i = 0; i < 100; i+=2) {
+                int valor = i;
+                SwingUtilities.invokeLater(() -> {
+                    pgbCarga.setValue(valor);
+                });
+                try{
+                    Thread.sleep(30);
+                }catch(InterruptedException ex){ 
+                }
+            }
+            SwingUtilities.invokeLater(() -> {
+                dlgCargando.setVisible(false);
+            });
+        });
+        
+        dlgCargando.setSize(400, 150);
+        dlgCargando.setLocationRelativeTo(this);
+        hilo.start();
+        dlgCargando.setVisible(true);
+    }
+    
+    private void aplicarImagenFondo(String ruta){
+        rutaImagenFondo = "";
+        lblFondo.setIcon(null);
+        if(ruta.isEmpty()){
+            return;
+        }
+        ImageIcon original = new ImageIcon(ruta);
+        if(original.getIconWidth() <= 0){
+            return;
+        }
+        Image ajustada = original.getImage().getScaledInstance(lblFondo.getWidth(), lblFondo.getHeight(), Image.SCALE_SMOOTH);
+        lblFondo.setIcon(new ImageIcon(ajustada));
+        rutaImagenFondo = ruta;
+    }
+    
+    private File archivoConfig(String nombre){
+        File carpeta = new File("configuraciones");
+        if(!carpeta.exists()){
+            carpeta.mkdir();
+        }
+        return new File(carpeta, nombre.toLowerCase() + ".bin");
+    }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -160,8 +238,9 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         popPersonalizar = new javax.swing.JPopupMenu();
         colorFondo = new javax.swing.JMenuItem();
         colorBarra = new javax.swing.JMenuItem();
-        fuente = new javax.swing.JMenuItem();
         imagenFondo = new javax.swing.JMenuItem();
+        quitarImagen = new javax.swing.JMenuItem();
+        fuente = new javax.swing.JMenuItem();
         dlgLogin = new javax.swing.JDialog();
         jLabel1 = new javax.swing.JLabel();
         txtUsuarioLogin = new javax.swing.JTextField();
@@ -196,6 +275,15 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         dlgCargando = new javax.swing.JDialog();
         lblCargando = new javax.swing.JLabel();
         pgbCarga = new javax.swing.JProgressBar();
+        dlgFuente = new javax.swing.JDialog();
+        cmbFuentePantalla = new javax.swing.JComboBox<>();
+        cmbTamanoPantalla = new javax.swing.JComboBox<>();
+        rbNormalPantalla = new javax.swing.JRadioButton();
+        rbNegritaPantalla = new javax.swing.JRadioButton();
+        rbCursivaPantalla = new javax.swing.JRadioButton();
+        btnColorFuente = new javax.swing.JButton();
+        btnAplicarFuente = new javax.swing.JButton();
+        grpEstiloPantalla = new javax.swing.ButtonGroup();
         pnlEscritorio = new javax.swing.JPanel();
         btnArchivos = new javax.swing.JButton();
         btnEditor = new javax.swing.JButton();
@@ -214,12 +302,17 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         colorBarra.addActionListener(this::colorBarraActionPerformed);
         popPersonalizar.add(colorBarra);
 
-        fuente.setText("Fuente");
+        imagenFondo.setText("Imagen de fondo");
+        imagenFondo.addActionListener(this::imagenFondoActionPerformed);
+        popPersonalizar.add(imagenFondo);
+
+        quitarImagen.setText("Quitar imagen");
+        quitarImagen.addActionListener(this::quitarImagenActionPerformed);
+        popPersonalizar.add(quitarImagen);
+
+        fuente.setText("Fuente Pantalla");
         fuente.addActionListener(this::fuenteActionPerformed);
         popPersonalizar.add(fuente);
-
-        imagenFondo.setText("jMenuItem4");
-        popPersonalizar.add(imagenFondo);
 
         dlgLogin.setTitle("Login");
         dlgLogin.setModal(true);
@@ -351,7 +444,6 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         );
 
         dlgEditorTexto.setTitle("Editor de Texto");
-        dlgEditorTexto.setModal(true);
 
         txaContenido.setColumns(20);
         txaContenido.setLineWrap(true);
@@ -388,8 +480,10 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         rbNegritaEditor.addActionListener(this::rbNegritaEditorActionPerformed);
 
         btnColorLetraEditor.setText("Color letra");
+        btnColorLetraEditor.addActionListener(this::btnColorLetraEditorActionPerformed);
 
         btnColorFondoEditor.setText("Color fondo");
+        btnColorFondoEditor.addActionListener(this::btnColorFondoEditorActionPerformed);
 
         javax.swing.GroupLayout pnlHerramientasLayout = new javax.swing.GroupLayout(pnlHerramientas);
         pnlHerramientas.setLayout(pnlHerramientasLayout);
@@ -478,23 +572,85 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         dlgCargandoLayout.setHorizontalGroup(
             dlgCargandoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(dlgCargandoLayout.createSequentialGroup()
-                .addGroup(dlgCargandoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(dlgCargandoLayout.createSequentialGroup()
-                        .addGap(418, 418, 418)
-                        .addComponent(lblCargando, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(dlgCargandoLayout.createSequentialGroup()
-                        .addGap(139, 139, 139)
-                        .addComponent(pgbCarga, javax.swing.GroupLayout.PREFERRED_SIZE, 589, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(122, Short.MAX_VALUE))
+                .addGap(27, 27, 27)
+                .addComponent(pgbCarga, javax.swing.GroupLayout.PREFERRED_SIZE, 347, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(26, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, dlgCargandoLayout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblCargando, javax.swing.GroupLayout.PREFERRED_SIZE, 136, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(122, 122, 122))
         );
         dlgCargandoLayout.setVerticalGroup(
             dlgCargandoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(dlgCargandoLayout.createSequentialGroup()
-                .addContainerGap()
+                .addGap(25, 25, 25)
                 .addComponent(lblCargando)
-                .addGap(86, 86, 86)
+                .addGap(18, 18, 18)
                 .addComponent(pgbCarga, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(62, Short.MAX_VALUE))
+                .addContainerGap(48, Short.MAX_VALUE))
+        );
+
+        dlgFuente.setTitle("Fuente de la pantalla");
+        dlgFuente.setModal(true);
+
+        cmbFuentePantalla.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Arial", "Courier New", "Times New Roman", "Verdana" }));
+
+        cmbTamanoPantalla.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "10", "12", "14", "16" }));
+
+        grpEstiloPantalla.add(rbNormalPantalla);
+        rbNormalPantalla.setText("Normal");
+
+        grpEstiloPantalla.add(rbNegritaPantalla);
+        rbNegritaPantalla.setText("Negrita");
+
+        grpEstiloPantalla.add(rbCursivaPantalla);
+        rbCursivaPantalla.setText("Cursiva");
+
+        btnColorFuente.setText("Color fuente");
+        btnColorFuente.addActionListener(this::btnColorFuenteActionPerformed);
+
+        btnAplicarFuente.setText("Aplicar fuente");
+        btnAplicarFuente.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnAplicarFuenteMouseClicked(evt);
+            }
+        });
+
+        javax.swing.GroupLayout dlgFuenteLayout = new javax.swing.GroupLayout(dlgFuente.getContentPane());
+        dlgFuente.getContentPane().setLayout(dlgFuenteLayout);
+        dlgFuenteLayout.setHorizontalGroup(
+            dlgFuenteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dlgFuenteLayout.createSequentialGroup()
+                .addGap(19, 19, 19)
+                .addGroup(dlgFuenteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnAplicarFuente)
+                    .addComponent(btnColorFuente)
+                    .addComponent(rbCursivaPantalla, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(rbNegritaPantalla, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(rbNormalPantalla, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(dlgFuenteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(cmbFuentePantalla, 0, 157, Short.MAX_VALUE)
+                        .addComponent(cmbTamanoPantalla, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                .addContainerGap(224, Short.MAX_VALUE))
+        );
+        dlgFuenteLayout.setVerticalGroup(
+            dlgFuenteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dlgFuenteLayout.createSequentialGroup()
+                .addGap(30, 30, 30)
+                .addComponent(cmbFuentePantalla, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(cmbTamanoPantalla, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(rbNormalPantalla)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(rbNegritaPantalla)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(rbCursivaPantalla)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnColorFuente)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(btnAplicarFuente)
+                .addContainerGap(23, Short.MAX_VALUE))
         );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -523,6 +679,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         });
         pnlEscritorio.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 890, 590));
 
+        miCuenta.setForeground(new java.awt.Color(0, 0, 0));
         miCuenta.setText("Cuenta");
 
         miCrearCuenta.setText("Crear cuenta");
@@ -562,24 +719,25 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnArchivosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnArchivosActionPerformed
-        if(!haySesion()){
+        if (!haySesion()) {
             return;
         }
     }//GEN-LAST:event_btnArchivosActionPerformed
 //Esto permite que se pueda cambiar el color del fondo
     private void colorFondoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_colorFondoActionPerformed
-        if(!haySesion()){
+        if (!haySesion()) {
             return;
         }
-        java.awt.Color elegido = javax.swing.JColorChooser.showDialog(this, "Seleccione un color", lblFondo.getBackground());
-        if(elegido != null){
+        Color elegido = JColorChooser.showDialog(this, "Seleccione un color", lblFondo.getBackground());
+        if (elegido != null) {
             lblFondo.setBackground(elegido);
+            aplicarImagenFondo("");
         }
     }//GEN-LAST:event_colorFondoActionPerformed
 
     private void miCrearCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miCrearCuentaActionPerformed
 
-        if(usuarioActual == null || usuarioActual.getTipo() != 0){
+        if (usuarioActual == null || usuarioActual.getTipo() != 0) {
             JOptionPane.showMessageDialog(this, "Solo un administrador puede crear usuarios.");
             return;
         }
@@ -592,39 +750,32 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_miCrearCuentaActionPerformed
 
     private void miIniciarCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miIniciarCuentaActionPerformed
-        if(usuarioActual != null){
+        if (usuarioActual != null) {
             JOptionPane.showMessageDialog(this, "Ya hay una sesión iniciada.");
             return;
         }
-        txtUsuarioLogin.setText("");
-        pwdLogin.setText("");
-        dlgLogin.setSize(520, 320);
-        dlgLogin.setLocationRelativeTo(this);
-        dlgLogin.setVisible(true);
+        mostrarLogin();
     }//GEN-LAST:event_miIniciarCuentaActionPerformed
 
     private void miCerrarCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miCerrarCuentaActionPerformed
-        if(usuarioActual == null){
+        if (usuarioActual == null) {
             JOptionPane.showMessageDialog(this, "No hay ninguna sesión iniciada.");
             return;
         }
+        mostrarCarga("Cerrando sesión...");
         usuarioActual = null;
         dlgEditorTexto.setVisible(false);
         limpiarEditor();
         setTitle("Mini OS - sin sesión");
-        txtUsuarioLogin.setText("");
-        pwdLogin.setText("");
-        dlgLogin.setSize(520, 320);
-        dlgLogin.setLocationRelativeTo(this);
-        dlgLogin.setVisible(true);
+        mostrarLogin();
     }//GEN-LAST:event_miCerrarCuentaActionPerformed
 // Este permite personalizar el color de la barra del menu
     private void colorBarraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_colorBarraActionPerformed
-        if(!haySesion()){
+        if (!haySesion()) {
             return;
         }
-        java.awt.Color elegido = javax.swing.JColorChooser.showDialog(this, "Seleccione un color", mbrPrincipal.getBackground());
-        if(elegido != null){
+        Color elegido = JColorChooser.showDialog(this, "Seleccione un color", mbrPrincipal.getBackground());
+        if (elegido != null) {
             mbrPrincipal.setBackground(elegido);
         }
     }//GEN-LAST:event_colorBarraActionPerformed
@@ -649,14 +800,15 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private void btnAceptarLoginMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnAceptarLoginMouseClicked
         String nombre = txtUsuarioLogin.getText().trim();
         String contrasena = new String(pwdLogin.getPassword());
-        
+
         Usuario u = buscarUsuario(nombre);
-        if( u != null && u.getContrasena().equals(contrasena)){
+        if (u != null && u.getContrasena().equals(contrasena)) {
+            dlgLogin.setVisible(false);
+            mostrarCarga("Iniciando sesión...");
             usuarioActual = u;
             setTitle("Mini OS - " + u.getNombre());
-            dlgLogin.setVisible(false);
             JOptionPane.showMessageDialog(this, "¡Bienvenido, " + u.getNombre() + "!");
-        }else{
+        } else {
             JOptionPane.showMessageDialog(dlgLogin, "Usuario o contraseña incorrectos.");
         }
     }//GEN-LAST:event_btnAceptarLoginMouseClicked
@@ -668,12 +820,12 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private void btnCrearMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnCrearMouseClicked
         String nombre = txtNuevoUsuario.getText().trim();
         String contrasena = new String(pwdNuevo.getPassword());
-        
-        if(nombre.isEmpty() || contrasena.isEmpty()){
+
+        if (nombre.isEmpty() || contrasena.isEmpty()) {
             JOptionPane.showMessageDialog(dlgCrearUsuario, "Llena el usuario y la contraseña.");
             return;
         }
-        if(buscarUsuario(nombre) != null){
+        if (buscarUsuario(nombre) != null) {
             JOptionPane.showMessageDialog(dlgCrearUsuario, "Ese usuario ya existe.");
             return;
         }
@@ -686,12 +838,8 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         dlgCrearUsuario.setVisible(false);
     }//GEN-LAST:event_btnCancelarCrearMouseClicked
 
-    private void fuenteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fuenteActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_fuenteActionPerformed
-
     private void btnEditorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditorActionPerformed
-        if(!haySesion()){
+        if (!haySesion()) {
             return;
         }
         dlgEditorTexto.setSize(700, 500);
@@ -731,6 +879,78 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         aplicarFuenteEditor();
     }//GEN-LAST:event_rbCursivaEditorActionPerformed
 
+    private void btnColorLetraEditorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnColorLetraEditorActionPerformed
+        Color elegido = JColorChooser.showDialog(dlgEditorTexto, "Seleccione un color", txaContenido.getForeground());
+        if (elegido != null) {
+            txaContenido.setForeground(elegido);
+        }
+    }//GEN-LAST:event_btnColorLetraEditorActionPerformed
+
+    private void btnColorFondoEditorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnColorFondoEditorActionPerformed
+        Color elegido = JColorChooser.showDialog(dlgEditorTexto, "Seleccione un color", txaContenido.getBackground());
+        if (elegido != null) {
+            txaContenido.setBackground(elegido);
+        }
+    }//GEN-LAST:event_btnColorFondoEditorActionPerformed
+
+    private void imagenFondoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_imagenFondoActionPerformed
+        if(!haySesion()){
+            return;
+        }
+        JFileChooser fc = new JFileChooser();
+        fc.setFileFilter(new FileNameExtensionFilter("Imagenes (jpg, png)", "jpg", "jpeg", "png"));
+        if(fc.showOpenDialog(this) != JFileChooser.APPROVE_OPTION){
+            return;
+        }
+        aplicarImagenFondo(fc.getSelectedFile().getAbsolutePath());
+        if(rutaImagenFondo.isEmpty()){
+            JOptionPane.showMessageDialog(this, "No se pudo cargar la imagen.");
+        }
+    }//GEN-LAST:event_imagenFondoActionPerformed
+
+    private void quitarImagenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_quitarImagenActionPerformed
+        aplicarImagenFondo("");
+    }//GEN-LAST:event_quitarImagenActionPerformed
+
+    private void fuenteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fuenteActionPerformed
+        if(!haySesion()){
+            return;
+        }
+        cmbFuentePantalla.setSelectedItem(fuenteNombre);
+        cmbTamanoPantalla.setSelectedItem("" + fuenteTamano);
+        if(fuenteEstilo== Font.BOLD){
+            rbNegritaPantalla.setSelected(true);
+        }else if(fuenteEstilo == Font.ITALIC){
+            rbCursivaPantalla.setSelected(true);
+        }
+        
+        dlgFuente.setSize(420, 320);
+        dlgFuente.setLocationRelativeTo(this);
+        dlgFuente.setVisible(true);
+    }//GEN-LAST:event_fuenteActionPerformed
+
+    private void btnColorFuenteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnColorFuenteActionPerformed
+        Color elegido = JColorChooser.showDialog(dlgFuente, "Seleccione un color", fuenteColor);
+        if(elegido != null){
+            fuenteColor = elegido;
+            aplicarFuentePantalla();
+        }
+    }//GEN-LAST:event_btnColorFuenteActionPerformed
+
+    private void btnAplicarFuenteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnAplicarFuenteMouseClicked
+        fuenteNombre = (String) cmbFuentePantalla.getSelectedItem();
+        fuenteTamano = Integer.parseInt((String) cmbTamanoPantalla.getSelectedItem());
+        if(rbNegritaPantalla.isSelected()){
+            fuenteEstilo = Font.BOLD;
+        }else if(rbCursivaPantalla.isSelected()){
+            fuenteEstilo = Font.ITALIC;
+        }else{
+            fuenteEstilo = Font.PLAIN;
+        }
+        aplicarFuentePantalla();
+        dlgFuente.setVisible(false);
+    }//GEN-LAST:event_btnAplicarFuenteMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -753,32 +973,42 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> {PantallaPrincipal pantalla = new PantallaPrincipal(); pantalla.setVisible(true); pantalla.mostrarLogin();});
+        java.awt.EventQueue.invokeLater(() -> {
+            PantallaPrincipal pantalla = new PantallaPrincipal();
+            pantalla.setVisible(true);
+            pantalla.mostrarLogin();
+        });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAbrirEditor;
     private javax.swing.JButton btnAceptarLogin;
+    private javax.swing.JButton btnAplicarFuente;
     private javax.swing.JButton btnArchivos;
     private javax.swing.JButton btnCancelarCrear;
     private javax.swing.JButton btnCancelarLogin;
     private javax.swing.JButton btnColorFondoEditor;
+    private javax.swing.JButton btnColorFuente;
     private javax.swing.JButton btnColorLetraEditor;
     private javax.swing.JButton btnCrear;
     private javax.swing.JButton btnEditor;
     private javax.swing.JButton btnGuardarEditor;
     private javax.swing.JButton btnNuevoEditor;
     private javax.swing.JComboBox<String> cmbFuenteEditor;
+    private javax.swing.JComboBox<String> cmbFuentePantalla;
     private javax.swing.JComboBox<String> cmbTamanoEditor;
+    private javax.swing.JComboBox<String> cmbTamanoPantalla;
     private javax.swing.JComboBox<String> cmbTipo;
     private javax.swing.JMenuItem colorBarra;
     private javax.swing.JMenuItem colorFondo;
     private javax.swing.JDialog dlgCargando;
     private javax.swing.JDialog dlgCrearUsuario;
     private javax.swing.JDialog dlgEditorTexto;
+    private javax.swing.JDialog dlgFuente;
     private javax.swing.JDialog dlgLogin;
     private javax.swing.JMenuItem fuente;
     private javax.swing.ButtonGroup grpEstiloEditor;
+    private javax.swing.ButtonGroup grpEstiloPantalla;
     private javax.swing.JMenuItem imagenFondo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -799,9 +1029,13 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private javax.swing.JPopupMenu popPersonalizar;
     private javax.swing.JPasswordField pwdLogin;
     private javax.swing.JPasswordField pwdNuevo;
+    private javax.swing.JMenuItem quitarImagen;
     private javax.swing.JRadioButton rbCursivaEditor;
+    private javax.swing.JRadioButton rbCursivaPantalla;
     private javax.swing.JRadioButton rbNegritaEditor;
+    private javax.swing.JRadioButton rbNegritaPantalla;
     private javax.swing.JRadioButton rbNormalEditor;
+    private javax.swing.JRadioButton rbNormalPantalla;
     private javax.swing.JTextArea txaContenido;
     private javax.swing.JTextField txtNuevoUsuario;
     private javax.swing.JTextField txtUsuarioLogin;
