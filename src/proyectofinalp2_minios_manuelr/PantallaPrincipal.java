@@ -218,12 +218,76 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         rutaImagenFondo = ruta;
     }
     
+    //Metodos para las configuraciones de las cuentas
     private File archivoConfig(String nombre){
         File carpeta = new File("configuraciones");
         if(!carpeta.exists()){
             carpeta.mkdir();
         }
         return new File(carpeta, nombre.toLowerCase() + ".bin");
+    }
+    
+    private void aplicarConfigPorDefecto(){
+        lblFondo.setBackground(colorFondoDefecto);
+        mbrPrincipal.setBackground(colorBarraDefecto);
+        aplicarImagenFondo("");
+        fuenteNombre = "Arial";
+        fuenteEstilo = Font.PLAIN;
+        fuenteTamano = 12;
+        fuenteColor = Color.WHITE;
+        aplicarFuentePantalla();
+    }
+    
+    private void guardarConfig(File destino){
+        try(DataOutputStream out = new DataOutputStream( new FileOutputStream(destino))){
+            out.writeInt(lblFondo.getBackground().getRGB());
+            out.writeInt(mbrPrincipal.getBackground().getRGB());
+            out.writeUTF(rutaImagenFondo);
+            out.writeUTF(fuenteNombre);
+            out.writeInt(fuenteEstilo);
+            out.writeInt(fuenteTamano);
+            out.writeInt(fuenteColor.getRGB());
+        }catch(IOException ex){
+            JOptionPane.showMessageDialog(this, "No se pudo guardar la configuración.");
+        }
+    }
+    
+    private boolean cargarConfig(File origen){
+        try(DataInputStream in = new DataInputStream(new FileInputStream(origen))){
+            int rgbFondo = in.readInt();
+            int rgbBarra = in.readInt();
+            String ruta = in.readUTF();
+            String nombre = in.readUTF();
+            int estilo = in.readInt();
+            int tamano = in.readInt();
+            int rgbFuente = in.readInt();
+            
+            lblFondo.setBackground(new Color(rgbFondo));
+            mbrPrincipal.setBackground(new Color(rgbBarra));
+            aplicarImagenFondo(ruta);
+            fuenteNombre = nombre;
+            fuenteEstilo = estilo;
+            fuenteTamano = tamano;
+            fuenteColor = new Color(rgbFuente);
+            aplicarFuentePantalla();
+            return true;
+        }catch(IOException ex){
+            return false;
+        }
+    }
+    
+    private void guardarConfigUsuario(){
+        if(usuarioActual != null){
+            guardarConfig(archivoConfig(usuarioActual.getNombre()));
+        }
+    }
+    
+    private void cargarConfigUsuario(){
+        aplicarConfigPorDefecto();
+        File f = archivoConfig(usuarioActual.getNombre());
+        if(f.exists()){
+            cargarConfig(f);
+        }
     }
 
     /**
