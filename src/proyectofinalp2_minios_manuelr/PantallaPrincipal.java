@@ -305,6 +305,9 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         imagenFondo = new javax.swing.JMenuItem();
         quitarImagen = new javax.swing.JMenuItem();
         fuente = new javax.swing.JMenuItem();
+        nuevaConfig = new javax.swing.JMenuItem();
+        guardarConfig = new javax.swing.JMenuItem();
+        cargarConfig = new javax.swing.JMenuItem();
         dlgLogin = new javax.swing.JDialog();
         jLabel1 = new javax.swing.JLabel();
         txtUsuarioLogin = new javax.swing.JTextField();
@@ -348,9 +351,21 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         btnColorFuente = new javax.swing.JButton();
         btnAplicarFuente = new javax.swing.JButton();
         grpEstiloPantalla = new javax.swing.ButtonGroup();
+        dlgSistema = new javax.swing.JDialog();
+        tabSistema = new javax.swing.JTabbedPane();
+        jPanel1 = new javax.swing.JPanel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tblInfo = new javax.swing.JTable();
+        btnActualizarInfo = new javax.swing.JButton();
+        jPanel2 = new javax.swing.JPanel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        tblUsuarios = new javax.swing.JTable();
+        btnEditarUsuario = new javax.swing.JButton();
+        btnEliminarUsuario = new javax.swing.JButton();
         pnlEscritorio = new javax.swing.JPanel();
         btnArchivos = new javax.swing.JButton();
         btnEditor = new javax.swing.JButton();
+        btnSistema = new javax.swing.JButton();
         lblFondo = new javax.swing.JLabel();
         mbrPrincipal = new javax.swing.JMenuBar();
         miCuenta = new javax.swing.JMenu();
@@ -377,6 +392,18 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         fuente.setText("Fuente Pantalla");
         fuente.addActionListener(this::fuenteActionPerformed);
         popPersonalizar.add(fuente);
+
+        nuevaConfig.setText("Nueva configuración");
+        nuevaConfig.addActionListener(this::nuevaConfigActionPerformed);
+        popPersonalizar.add(nuevaConfig);
+
+        guardarConfig.setText("Guardar configuración");
+        guardarConfig.addActionListener(this::guardarConfigActionPerformed);
+        popPersonalizar.add(guardarConfig);
+
+        cargarConfig.setText("Cargar configuración");
+        cargarConfig.addActionListener(this::cargarConfigActionPerformed);
+        popPersonalizar.add(cargarConfig);
 
         dlgLogin.setTitle("Login");
         dlgLogin.setModal(true);
@@ -717,6 +744,106 @@ public class PantallaPrincipal extends javax.swing.JFrame {
                 .addContainerGap(23, Short.MAX_VALUE))
         );
 
+        dlgSistema.setTitle("Información del sistema");
+        dlgSistema.setModal(true);
+
+        tblInfo.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane2.setViewportView(tblInfo);
+
+        btnActualizarInfo.setText("Actualizar");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.TRAILING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(371, 371, 371)
+                .addComponent(btnActualizarInfo)
+                .addContainerGap(430, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnActualizarInfo)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        tabSistema.addTab("Mi sesión", jPanel1);
+
+        tblUsuarios.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane3.setViewportView(tblUsuarios);
+
+        btnEditarUsuario.setText("Editar usuario");
+
+        btnEliminarUsuario.setText("Eliminar usuario");
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jScrollPane3)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(209, 209, 209)
+                .addComponent(btnEditarUsuario)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 215, Short.MAX_VALUE)
+                .addComponent(btnEliminarUsuario)
+                .addGap(238, 238, 238))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 353, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnEditarUsuario)
+                    .addComponent(btnEliminarUsuario))
+                .addContainerGap(84, Short.MAX_VALUE))
+        );
+
+        tabSistema.addTab("Usuarios", jPanel2);
+
+        javax.swing.GroupLayout dlgSistemaLayout = new javax.swing.GroupLayout(dlgSistema.getContentPane());
+        dlgSistema.getContentPane().setLayout(dlgSistemaLayout);
+        dlgSistemaLayout.setHorizontalGroup(
+            dlgSistemaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dlgSistemaLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(tabSistema)
+                .addContainerGap())
+        );
+        dlgSistemaLayout.setVerticalGroup(
+            dlgSistemaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, dlgSistemaLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(tabSistema)
+                .addContainerGap())
+        );
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         pnlEscritorio.setBackground(new java.awt.Color(51, 51, 51));
@@ -724,6 +851,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         pnlEscritorio.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         btnArchivos.setBackground(new java.awt.Color(30, 30, 30));
+        btnArchivos.setForeground(new java.awt.Color(30, 30, 30));
         btnArchivos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/ArchivoIcon.png"))); // NOI18N
         btnArchivos.setText("Archivos");
         btnArchivos.addActionListener(this::btnArchivosActionPerformed);
@@ -734,6 +862,12 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         btnEditor.setText("Editor");
         btnEditor.addActionListener(this::btnEditorActionPerformed);
         pnlEscritorio.add(btnEditor, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 70, 70));
+
+        btnSistema.setBackground(new java.awt.Color(30, 30, 30));
+        btnSistema.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Sistema2.png"))); // NOI18N
+        btnSistema.setText("jButton1");
+        btnSistema.addActionListener(this::btnSistemaActionPerformed);
+        pnlEscritorio.add(btnSistema, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, 70, 70));
 
         lblFondo.setOpaque(true);
         lblFondo.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -796,6 +930,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         if (elegido != null) {
             lblFondo.setBackground(elegido);
             aplicarImagenFondo("");
+            guardarConfigUsuario();
         }
     }//GEN-LAST:event_colorFondoActionPerformed
 
@@ -828,6 +963,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         }
         mostrarCarga("Cerrando sesión...");
         usuarioActual = null;
+        aplicarConfigPorDefecto();
         dlgEditorTexto.setVisible(false);
         limpiarEditor();
         setTitle("Mini OS - sin sesión");
@@ -841,6 +977,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         Color elegido = JColorChooser.showDialog(this, "Seleccione un color", mbrPrincipal.getBackground());
         if (elegido != null) {
             mbrPrincipal.setBackground(elegido);
+            guardarConfigUsuario();
         }
     }//GEN-LAST:event_colorBarraActionPerformed
 //Abre un popup para personalizar la barra y el fondo.
@@ -870,6 +1007,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
             dlgLogin.setVisible(false);
             mostrarCarga("Iniciando sesión...");
             usuarioActual = u;
+            cargarConfigUsuario();
             setTitle("Mini OS - " + u.getNombre());
             JOptionPane.showMessageDialog(this, "¡Bienvenido, " + u.getNombre() + "!");
         } else {
@@ -970,10 +1108,15 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         if(rutaImagenFondo.isEmpty()){
             JOptionPane.showMessageDialog(this, "No se pudo cargar la imagen.");
         }
+        guardarConfigUsuario();
     }//GEN-LAST:event_imagenFondoActionPerformed
 
     private void quitarImagenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_quitarImagenActionPerformed
+        if(!haySesion()){
+            return;
+        }
         aplicarImagenFondo("");
+        guardarConfigUsuario();
     }//GEN-LAST:event_quitarImagenActionPerformed
 
     private void fuenteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fuenteActionPerformed
@@ -998,6 +1141,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         if(elegido != null){
             fuenteColor = elegido;
             aplicarFuentePantalla();
+            guardarConfigUsuario();
         }
     }//GEN-LAST:event_btnColorFuenteActionPerformed
 
@@ -1012,8 +1156,56 @@ public class PantallaPrincipal extends javax.swing.JFrame {
             fuenteEstilo = Font.PLAIN;
         }
         aplicarFuentePantalla();
+        guardarConfigUsuario();
         dlgFuente.setVisible(false);
     }//GEN-LAST:event_btnAplicarFuenteMouseClicked
+
+    private void nuevaConfigActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nuevaConfigActionPerformed
+        if(!haySesion()){
+            return;
+        }
+        aplicarConfigPorDefecto();
+        guardarConfigUsuario();
+    }//GEN-LAST:event_nuevaConfigActionPerformed
+
+    private void guardarConfigActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_guardarConfigActionPerformed
+        if(!haySesion()){
+            return;
+        }
+        JFileChooser fc = new JFileChooser();
+        fc.setFileFilter(new FileNameExtensionFilter("Configuración (*.bin)", "bin"));
+        if(fc.showSaveDialog(this) != JFileChooser.APPROVE_OPTION){
+            return;
+        }
+        File destino = fc.getSelectedFile();
+        if(!destino.getName().toLowerCase().endsWith(".bin")){
+            destino = new File(destino.getAbsolutePath() + ".bin");
+        }
+        guardarConfig(destino);
+    }//GEN-LAST:event_guardarConfigActionPerformed
+
+    private void cargarConfigActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cargarConfigActionPerformed
+        if(!haySesion()){
+            return;
+        }
+        JFileChooser fc = new JFileChooser();
+        fc.setFileFilter(new FileNameExtensionFilter("Configuración (*.bin)", "bin"));
+        if(fc.showSaveDialog(this) != JFileChooser.APPROVE_OPTION){
+            return;
+        }
+        if(cargarConfig(fc.getSelectedFile())){
+            guardarConfigUsuario();
+        }else{
+            JOptionPane.showMessageDialog(this, "El archivo no es una configuración válida.");
+        }
+    }//GEN-LAST:event_cargarConfigActionPerformed
+
+    private void btnSistemaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSistemaActionPerformed
+        if(!haySesion()){
+            return;
+        }
+        
+    }//GEN-LAST:event_btnSistemaActionPerformed
 
     /**
      * @param args the command line arguments
@@ -1047,6 +1239,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAbrirEditor;
     private javax.swing.JButton btnAceptarLogin;
+    private javax.swing.JButton btnActualizarInfo;
     private javax.swing.JButton btnAplicarFuente;
     private javax.swing.JButton btnArchivos;
     private javax.swing.JButton btnCancelarCrear;
@@ -1055,9 +1248,13 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton btnColorFuente;
     private javax.swing.JButton btnColorLetraEditor;
     private javax.swing.JButton btnCrear;
+    private javax.swing.JButton btnEditarUsuario;
     private javax.swing.JButton btnEditor;
+    private javax.swing.JButton btnEliminarUsuario;
     private javax.swing.JButton btnGuardarEditor;
     private javax.swing.JButton btnNuevoEditor;
+    private javax.swing.JButton btnSistema;
+    private javax.swing.JMenuItem cargarConfig;
     private javax.swing.JComboBox<String> cmbFuenteEditor;
     private javax.swing.JComboBox<String> cmbFuentePantalla;
     private javax.swing.JComboBox<String> cmbTamanoEditor;
@@ -1070,16 +1267,22 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private javax.swing.JDialog dlgEditorTexto;
     private javax.swing.JDialog dlgFuente;
     private javax.swing.JDialog dlgLogin;
+    private javax.swing.JDialog dlgSistema;
     private javax.swing.JMenuItem fuente;
     private javax.swing.ButtonGroup grpEstiloEditor;
     private javax.swing.ButtonGroup grpEstiloPantalla;
+    private javax.swing.JMenuItem guardarConfig;
     private javax.swing.JMenuItem imagenFondo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JLabel lblCargando;
     private javax.swing.JLabel lblFondo;
     private javax.swing.JMenuBar mbrPrincipal;
@@ -1087,6 +1290,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem miCrearCuenta;
     private javax.swing.JMenu miCuenta;
     private javax.swing.JMenuItem miIniciarCuenta;
+    private javax.swing.JMenuItem nuevaConfig;
     private javax.swing.JProgressBar pgbCarga;
     private javax.swing.JPanel pnlEscritorio;
     private javax.swing.JPanel pnlHerramientas;
@@ -1100,6 +1304,9 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private javax.swing.JRadioButton rbNegritaPantalla;
     private javax.swing.JRadioButton rbNormalEditor;
     private javax.swing.JRadioButton rbNormalPantalla;
+    private javax.swing.JTabbedPane tabSistema;
+    private javax.swing.JTable tblInfo;
+    private javax.swing.JTable tblUsuarios;
     private javax.swing.JTextArea txaContenido;
     private javax.swing.JTextField txtNuevoUsuario;
     private javax.swing.JTextField txtUsuarioLogin;
