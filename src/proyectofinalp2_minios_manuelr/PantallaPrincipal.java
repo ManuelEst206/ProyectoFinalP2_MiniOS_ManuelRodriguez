@@ -324,10 +324,22 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     
     private void cargarTablaUsuarios(){
         DefaultTableModel modelo = new DefaultTableModel(new String[]{"Usuario", "Tipo"}, 0);
+        for (Usuario u : usuario) {
+            modelo.addRow(new Object[]{u.getNombre(), textoTipo(u.getTipo())});
+        }
+        tblUsuarios.setModel(modelo);
     }
     
     private void abrirSistema(){
-        DefaultTableModel modelo = new DefaultTableModel(new String[]{"Nombre", "Tipo", "Tamaño"}, 0);
+        cargarTablaInfo();
+        cargarTablaUsuarios();
+        boolean esAdmin = usuarioActual.getTipo() == 0;
+        btnEditarUsuario.setEnabled(esAdmin);
+        btnEliminarUsuario.setEnabled(esAdmin);
+        dlgSistema.setSize(500, 400);
+        dlgSistema.setLocationRelativeTo(this);
+        dlgSistema.setVisible(true);
+        
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -800,6 +812,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         jScrollPane2.setViewportView(tblInfo);
 
         btnActualizarInfo.setText("Actualizar");
+        btnActualizarInfo.addActionListener(this::btnActualizarInfoActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -1243,8 +1256,14 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         if(!haySesion()){
             return;
         }
+        abrirSistema();
         
     }//GEN-LAST:event_btnSistemaActionPerformed
+
+    private void btnActualizarInfoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarInfoActionPerformed
+        cargarTablaInfo();
+        cargarTablaUsuarios();
+    }//GEN-LAST:event_btnActualizarInfoActionPerformed
 
     /**
      * @param args the command line arguments
