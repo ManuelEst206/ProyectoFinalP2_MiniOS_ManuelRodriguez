@@ -20,6 +20,8 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.tree.DefaultMutableTreeNode;
+import javax.swing.tree.DefaultTreeModel;
 
 /**
  *
@@ -187,10 +189,53 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         carpetaRaiz = carpetaUsuario(usuarioActual.getNombre());
         carpetaRaiz.mkdirs();
         carpetaActual = carpetaRaiz;
-        dlgArchivos.setSize(900, 565);
+        dlgArchivos.setSize(900, 603);
         dlgArchivos.setLocationRelativeTo(this);
         dlgArchivos.setVisible(true);
     }
+    
+    private DefaultMutableTreeNode crearNodo(File carpeta){
+        DefaultMutableTreeNode nodo = new DefaultMutableTreeNode(carpeta.getName());
+        File[] hijos = carpeta.listFiles();
+        if(hijos != null){
+            for(File h : hijos){
+                if(h.isDirectory()){
+                    nodo.add(crearNodo(h));
+                }else{
+                    nodo.add(new DefaultMutableTreeNode(h.getName()));
+                }
+            }
+        }
+        return nodo;
+    }
+    
+    private void cargarTablaArchivos(File carpeta){
+        DefaultTableModel modelo = new DefaultTableModel(new String[]{"Nombre", "Tipo", "Tamaño"},0);
+        File[] contenido = carpeta.listFiles();
+        if(contenido != null){
+            for(File f : contenido){
+                if(f.isDirectory()){
+                    modelo.addRow(new String[]{f.getName(), "Carpeta", "-"});
+                }else{
+                    modelo.addRow(new String[]{f.getName(), "Archivo", f.length() + " bytes"});
+                }
+            }
+        }
+        tblArchivos.setModel(modelo);
+        dlgArchivos.setTitle("Archivos - " + carpeta.getName());
+    }
+    
+    private void refrescarExplorador(){
+        if(!carpetaActual.exists()){
+            carpetaActual = carpetaRaiz;
+        }
+        trArchivos.setModel(new DefaultTreeModel(crearNodo(carpetaRaiz)));
+        for (int i = 0; i < trArchivos.getRowCount(); i++) {
+            trArchivos.expandRow(i);
+        }
+        cargarTablaArchivos(carpetaActual);
+    }
+    
     //Metodos para las barras de carga
     private void mostrarCarga(String mensaje) {
         lblCargando.setText(mensaje);
@@ -1054,6 +1099,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         if (!haySesion()) {
             return;
         }
+        abrirExplorador();
         
     }//GEN-LAST:event_btnArchivosActionPerformed
 //Esto permite que se pueda cambiar el color del fondo
