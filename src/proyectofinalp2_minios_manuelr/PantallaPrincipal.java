@@ -10,14 +10,16 @@ import java.awt.event.MouseEvent;
 import java.awt.Image;
 import javax.swing.ImageIcon;
 import java.io.*;
-import javax.swing.Timer;
 import java.util.ArrayList;
 import javax.swing.JColorChooser;
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.event.ActionEvent;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import javax.swing.SwingUtilities;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -176,7 +178,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     }
     
 
-    //Aun en proceso para las barras de Ligin y logout
+    //Metodos para las barras de carga
     private void mostrarCarga(String mensaje) {
         lblCargando.setText(mensaje);
         pgbCarga.setValue(0);
@@ -290,6 +292,43 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         }
     }
 
+    //Metodos para el tab de sistemas.
+    
+    private String textoTipo(int tipo){
+        if(tipo == 0){
+            return "Administrador";
+        }
+        return "Invitado";
+    }
+    
+    private File carpetaUsuario(String nombre){
+        return new File("MiniOS_Archivos", nombre.toLowerCase());
+    }
+    
+    private void renombrarSiExiste(File viejo, File nuevo){
+        if(viejo.exists() && !viejo.equals(nuevo)){
+            viejo.renameTo(nuevo);
+        }
+    }
+    
+    private void cargarTablaInfo(){
+            DefaultTableModel modelo = new DefaultTableModel(new String[]{"Dato", "Valor"}, 0);
+            modelo.addRow(new Object[]{"Usuario actual", usuarioActual.getNombre()});
+            modelo.addRow(new Object[]{"Tipo de usuario", textoTipo(usuarioActual.getTipo())});
+            modelo.addRow(new Object[]{"Fecha", new SimpleDateFormat("dd/MM/yyyy").format(new Date())});
+            modelo.addRow(new Object[]{"Hora", new SimpleDateFormat("HH:mm:ss").format(new Date())});
+            modelo.addRow(new Object[]{"Usuarios registrados", usuario.size()});
+            tblInfo.setModel(modelo);
+            
+    }
+    
+    private void cargarTablaUsuarios(){
+        DefaultTableModel modelo = new DefaultTableModel(new String[]{"Usuario", "Tipo"}, 0);
+    }
+    
+    private void abrirSistema(){
+        DefaultTableModel modelo = new DefaultTableModel(new String[]{"Nombre", "Tipo", "Tamaño"}, 0);
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
