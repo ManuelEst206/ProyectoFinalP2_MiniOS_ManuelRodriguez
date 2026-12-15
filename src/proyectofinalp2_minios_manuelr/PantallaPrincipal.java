@@ -31,6 +31,8 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     ArrayList<Usuario> usuario;
     Usuario usuarioActual;
     File archivoActual;
+    File carpetaRaiz;
+    File carpetaActual;
     String rutaImagenFondo = "";
     String fuenteNombre = "Arial";
     int fuenteEstilo = Font.PLAIN;
@@ -91,6 +93,9 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         return fc;
     }
 
+    //Aqui estan las dos acciones de los botones guardar y abrir del editor de texto
+    //Usando el Filechooser para hacer esa funciond guardar y abrir archivos del sistema.
+    
     //Esta es la accion del boton limpiar.
     private void limpiarEditor() {
         txaContenido.setText("");
@@ -98,8 +103,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         dlgEditorTexto.setTitle("Editor de texto");
     }
 
-    //Aqui estan las dos acciones de los botones guardar y abrir del editor de texto
-    //Usando el Filechooser para hacer esa funciond guardar y abrir archivos del sistema.
+    
     public void guardarArchivo() {
         File destino = archivoActual;
         if (destino == null) {
@@ -176,7 +180,17 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         btnArchivos.setForeground(fuenteColor);
         miCuenta.setForeground(fuenteColor);
     }
-
+    
+    //Metodos para las acciones y funciones del explorador de archivos
+    
+    private void abrirExplorador(){
+        carpetaRaiz = carpetaUsuario(usuarioActual.getNombre());
+        carpetaRaiz.mkdirs();
+        carpetaActual = carpetaRaiz;
+        dlgArchivos.setSize(900, 565);
+        dlgArchivos.setLocationRelativeTo(this);
+        dlgArchivos.setVisible(true);
+    }
     //Metodos para las barras de carga
     private void mostrarCarga(String mensaje) {
         lblCargando.setText(mensaje);
@@ -334,7 +348,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         boolean esAdmin = usuarioActual.getTipo() == 0;
         btnEditarUsuario.setEnabled(esAdmin);
         btnEliminarUsuario.setEnabled(esAdmin);
-        dlgSistema.setSize(500, 400);
+        dlgSistema.setSize(900, 600);
         dlgSistema.setLocationRelativeTo(this);
         dlgSistema.setVisible(true);
 
@@ -412,6 +426,14 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         tblUsuarios = new javax.swing.JTable();
         btnEditarUsuario = new javax.swing.JButton();
         btnEliminarUsuario = new javax.swing.JButton();
+        dlgArchivos = new javax.swing.JDialog();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        trArchivos = new javax.swing.JTree();
+        jScrollPane5 = new javax.swing.JScrollPane();
+        tblArchivos = new javax.swing.JTable();
+        btnNuevaCarpeta = new javax.swing.JButton();
+        btnEliminarArchivo = new javax.swing.JButton();
+        btnActualizarArchivos = new javax.swing.JButton();
         pnlEscritorio = new javax.swing.JPanel();
         btnArchivos = new javax.swing.JButton();
         btnEditor = new javax.swing.JButton();
@@ -817,17 +839,17 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane2, javax.swing.GroupLayout.Alignment.TRAILING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(371, 371, 371)
+                .addGap(373, 373, 373)
                 .addComponent(btnActualizarInfo)
-                .addContainerGap(430, Short.MAX_VALUE))
+                .addContainerGap(428, Short.MAX_VALUE))
+            .addComponent(jScrollPane2)
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 395, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(btnActualizarInfo)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -875,7 +897,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnEditarUsuario)
                     .addComponent(btnEliminarUsuario))
-                .addContainerGap(84, Short.MAX_VALUE))
+                .addContainerGap(69, Short.MAX_VALUE))
         );
 
         tabSistema.addTab("Usuarios", jPanel2);
@@ -893,8 +915,67 @@ public class PantallaPrincipal extends javax.swing.JFrame {
             dlgSistemaLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, dlgSistemaLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(tabSistema)
+                .addComponent(tabSistema, javax.swing.GroupLayout.DEFAULT_SIZE, 508, Short.MAX_VALUE)
                 .addContainerGap())
+        );
+
+        dlgArchivos.setModal(true);
+
+        trArchivos.addTreeSelectionListener(this::trArchivosValueChanged);
+        jScrollPane4.setViewportView(trArchivos);
+
+        tblArchivos.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane5.setViewportView(tblArchivos);
+
+        btnNuevaCarpeta.setText("Nueva carpeta");
+
+        btnEliminarArchivo.setText("Eliminar archivo");
+
+        btnActualizarArchivos.setText("Actualizar archivos");
+
+        javax.swing.GroupLayout dlgArchivosLayout = new javax.swing.GroupLayout(dlgArchivos.getContentPane());
+        dlgArchivos.getContentPane().setLayout(dlgArchivosLayout);
+        dlgArchivosLayout.setHorizontalGroup(
+            dlgArchivosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dlgArchivosLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(dlgArchivosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(dlgArchivosLayout.createSequentialGroup()
+                        .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 666, Short.MAX_VALUE))
+                    .addGroup(dlgArchivosLayout.createSequentialGroup()
+                        .addComponent(btnNuevaCarpeta)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnEliminarArchivo)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnActualizarArchivos)
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
+        );
+        dlgArchivosLayout.setVerticalGroup(
+            dlgArchivosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(dlgArchivosLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(dlgArchivosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jScrollPane5, javax.swing.GroupLayout.DEFAULT_SIZE, 514, Short.MAX_VALUE)
+                    .addComponent(jScrollPane4))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(dlgArchivosLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnNuevaCarpeta)
+                    .addComponent(btnEliminarArchivo)
+                    .addComponent(btnActualizarArchivos))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -973,6 +1054,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         if (!haySesion()) {
             return;
         }
+        
     }//GEN-LAST:event_btnArchivosActionPerformed
 //Esto permite que se pueda cambiar el color del fondo
     private void colorFondoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_colorFondoActionPerformed
@@ -1328,6 +1410,10 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         cargarTablaUsuarios();
     }//GEN-LAST:event_btnEliminarUsuarioActionPerformed
 
+    private void trArchivosValueChanged(javax.swing.event.TreeSelectionEvent evt) {//GEN-FIRST:event_trArchivosValueChanged
+        // TODO add your handling code here:
+    }//GEN-LAST:event_trArchivosValueChanged
+
     /**
      * @param args the command line arguments
      */
@@ -1360,6 +1446,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAbrirEditor;
     private javax.swing.JButton btnAceptarLogin;
+    private javax.swing.JButton btnActualizarArchivos;
     private javax.swing.JButton btnActualizarInfo;
     private javax.swing.JButton btnAplicarFuente;
     private javax.swing.JButton btnArchivos;
@@ -1371,8 +1458,10 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton btnCrear;
     private javax.swing.JButton btnEditarUsuario;
     private javax.swing.JButton btnEditor;
+    private javax.swing.JButton btnEliminarArchivo;
     private javax.swing.JButton btnEliminarUsuario;
     private javax.swing.JButton btnGuardarEditor;
+    private javax.swing.JButton btnNuevaCarpeta;
     private javax.swing.JButton btnNuevoEditor;
     private javax.swing.JButton btnSistema;
     private javax.swing.JMenuItem cargarConfig;
@@ -1383,6 +1472,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private javax.swing.JComboBox<String> cmbTipo;
     private javax.swing.JMenuItem colorBarra;
     private javax.swing.JMenuItem colorFondo;
+    private javax.swing.JDialog dlgArchivos;
     private javax.swing.JDialog dlgCargando;
     private javax.swing.JDialog dlgCrearUsuario;
     private javax.swing.JDialog dlgEditorTexto;
@@ -1404,6 +1494,8 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane4;
+    private javax.swing.JScrollPane jScrollPane5;
     private javax.swing.JLabel lblCargando;
     private javax.swing.JLabel lblFondo;
     private javax.swing.JMenuBar mbrPrincipal;
@@ -1426,8 +1518,10 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private javax.swing.JRadioButton rbNormalEditor;
     private javax.swing.JRadioButton rbNormalPantalla;
     private javax.swing.JTabbedPane tabSistema;
+    private javax.swing.JTable tblArchivos;
     private javax.swing.JTable tblInfo;
     private javax.swing.JTable tblUsuarios;
+    private javax.swing.JTree trArchivos;
     private javax.swing.JTextArea txaContenido;
     private javax.swing.JTextField txtNuevoUsuario;
     private javax.swing.JTextField txtUsuarioLogin;
