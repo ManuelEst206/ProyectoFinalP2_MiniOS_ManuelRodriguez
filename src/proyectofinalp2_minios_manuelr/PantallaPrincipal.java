@@ -162,10 +162,10 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         txaContenido.setFont(new Font(nombre, estilo, tamano) {
         });
     }
-    
-    private void aplicarFuentePantalla(){
+
+    private void aplicarFuentePantalla() {
         Font f = new Font(fuenteNombre, fuenteEstilo, fuenteTamano);
-        
+
         btnEditor.setFont(f);
         btnArchivos.setFont(f);
         miCuenta.setFont(f);
@@ -176,60 +176,59 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         btnArchivos.setForeground(fuenteColor);
         miCuenta.setForeground(fuenteColor);
     }
-    
 
     //Metodos para las barras de carga
     private void mostrarCarga(String mensaje) {
         lblCargando.setText(mensaje);
         pgbCarga.setValue(0);
 
-        Thread hilo = new Thread(() ->{
-            for (int i = 0; i < 100; i+=2) {
+        Thread hilo = new Thread(() -> {
+            for (int i = 0; i < 100; i += 2) {
                 int valor = i;
                 SwingUtilities.invokeLater(() -> {
                     pgbCarga.setValue(valor);
                 });
-                try{
+                try {
                     Thread.sleep(30);
-                }catch(InterruptedException ex){ 
+                } catch (InterruptedException ex) {
                 }
             }
             SwingUtilities.invokeLater(() -> {
                 dlgCargando.setVisible(false);
             });
         });
-        
+
         dlgCargando.setSize(400, 150);
         dlgCargando.setLocationRelativeTo(this);
         hilo.start();
         dlgCargando.setVisible(true);
     }
-    
-    private void aplicarImagenFondo(String ruta){
+
+    private void aplicarImagenFondo(String ruta) {
         rutaImagenFondo = "";
         lblFondo.setIcon(null);
-        if(ruta.isEmpty()){
+        if (ruta.isEmpty()) {
             return;
         }
         ImageIcon original = new ImageIcon(ruta);
-        if(original.getIconWidth() <= 0){
+        if (original.getIconWidth() <= 0) {
             return;
         }
         Image ajustada = original.getImage().getScaledInstance(lblFondo.getWidth(), lblFondo.getHeight(), Image.SCALE_SMOOTH);
         lblFondo.setIcon(new ImageIcon(ajustada));
         rutaImagenFondo = ruta;
     }
-    
+
     //Metodos para las configuraciones de las cuentas
-    private File archivoConfig(String nombre){
+    private File archivoConfig(String nombre) {
         File carpeta = new File("configuraciones");
-        if(!carpeta.exists()){
+        if (!carpeta.exists()) {
             carpeta.mkdir();
         }
         return new File(carpeta, nombre.toLowerCase() + ".bin");
     }
-    
-    private void aplicarConfigPorDefecto(){
+
+    private void aplicarConfigPorDefecto() {
         lblFondo.setBackground(colorFondoDefecto);
         mbrPrincipal.setBackground(colorBarraDefecto);
         aplicarImagenFondo("");
@@ -239,9 +238,9 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         fuenteColor = Color.WHITE;
         aplicarFuentePantalla();
     }
-    
-    private void guardarConfig(File destino){
-        try(DataOutputStream out = new DataOutputStream( new FileOutputStream(destino))){
+
+    private void guardarConfig(File destino) {
+        try (DataOutputStream out = new DataOutputStream(new FileOutputStream(destino))) {
             out.writeInt(lblFondo.getBackground().getRGB());
             out.writeInt(mbrPrincipal.getBackground().getRGB());
             out.writeUTF(rutaImagenFondo);
@@ -249,13 +248,13 @@ public class PantallaPrincipal extends javax.swing.JFrame {
             out.writeInt(fuenteEstilo);
             out.writeInt(fuenteTamano);
             out.writeInt(fuenteColor.getRGB());
-        }catch(IOException ex){
+        } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, "No se pudo guardar la configuración.");
         }
     }
-    
-    private boolean cargarConfig(File origen){
-        try(DataInputStream in = new DataInputStream(new FileInputStream(origen))){
+
+    private boolean cargarConfig(File origen) {
+        try (DataInputStream in = new DataInputStream(new FileInputStream(origen))) {
             int rgbFondo = in.readInt();
             int rgbBarra = in.readInt();
             String ruta = in.readUTF();
@@ -263,7 +262,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
             int estilo = in.readInt();
             int tamano = in.readInt();
             int rgbFuente = in.readInt();
-            
+
             lblFondo.setBackground(new Color(rgbFondo));
             mbrPrincipal.setBackground(new Color(rgbBarra));
             aplicarImagenFondo(ruta);
@@ -273,64 +272,63 @@ public class PantallaPrincipal extends javax.swing.JFrame {
             fuenteColor = new Color(rgbFuente);
             aplicarFuentePantalla();
             return true;
-        }catch(IOException ex){
+        } catch (IOException ex) {
             return false;
         }
     }
-    
-    private void guardarConfigUsuario(){
-        if(usuarioActual != null){
+
+    private void guardarConfigUsuario() {
+        if (usuarioActual != null) {
             guardarConfig(archivoConfig(usuarioActual.getNombre()));
         }
     }
-    
-    private void cargarConfigUsuario(){
+
+    private void cargarConfigUsuario() {
         aplicarConfigPorDefecto();
         File f = archivoConfig(usuarioActual.getNombre());
-        if(f.exists()){
+        if (f.exists()) {
             cargarConfig(f);
         }
     }
 
     //Metodos para el tab de sistemas.
-    
-    private String textoTipo(int tipo){
-        if(tipo == 0){
+    private String textoTipo(int tipo) {
+        if (tipo == 0) {
             return "Administrador";
         }
         return "Invitado";
     }
-    
-    private File carpetaUsuario(String nombre){
+
+    private File carpetaUsuario(String nombre) {
         return new File("MiniOS_Archivos", nombre.toLowerCase());
     }
-    
-    private void renombrarSiExiste(File viejo, File nuevo){
-        if(viejo.exists() && !viejo.equals(nuevo)){
+
+    private void renombrarSiExiste(File viejo, File nuevo) {
+        if (viejo.exists() && !viejo.equals(nuevo)) {
             viejo.renameTo(nuevo);
         }
     }
-    
-    private void cargarTablaInfo(){
-            DefaultTableModel modelo = new DefaultTableModel(new String[]{"Dato", "Valor"}, 0);
-            modelo.addRow(new Object[]{"Usuario actual", usuarioActual.getNombre()});
-            modelo.addRow(new Object[]{"Tipo de usuario", textoTipo(usuarioActual.getTipo())});
-            modelo.addRow(new Object[]{"Fecha", new SimpleDateFormat("dd/MM/yyyy").format(new Date())});
-            modelo.addRow(new Object[]{"Hora", new SimpleDateFormat("HH:mm:ss").format(new Date())});
-            modelo.addRow(new Object[]{"Usuarios registrados", usuario.size()});
-            tblInfo.setModel(modelo);
-            
+
+    private void cargarTablaInfo() {
+        DefaultTableModel modelo = new DefaultTableModel(new String[]{"Dato", "Valor"}, 0);
+        modelo.addRow(new Object[]{"Usuario actual", usuarioActual.getNombre()});
+        modelo.addRow(new Object[]{"Tipo de usuario", textoTipo(usuarioActual.getTipo())});
+        modelo.addRow(new Object[]{"Fecha", new SimpleDateFormat("dd/MM/yyyy").format(new Date())});
+        modelo.addRow(new Object[]{"Hora", new SimpleDateFormat("HH:mm:ss").format(new Date())});
+        modelo.addRow(new Object[]{"Usuarios registrados", usuario.size()});
+        tblInfo.setModel(modelo);
+
     }
-    
-    private void cargarTablaUsuarios(){
+
+    private void cargarTablaUsuarios() {
         DefaultTableModel modelo = new DefaultTableModel(new String[]{"Usuario", "Tipo"}, 0);
         for (Usuario u : usuario) {
             modelo.addRow(new Object[]{u.getNombre(), textoTipo(u.getTipo())});
         }
         tblUsuarios.setModel(modelo);
     }
-    
-    private void abrirSistema(){
+
+    private void abrirSistema() {
         cargarTablaInfo();
         cargarTablaUsuarios();
         boolean esAdmin = usuarioActual.getTipo() == 0;
@@ -339,8 +337,9 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         dlgSistema.setSize(500, 400);
         dlgSistema.setLocationRelativeTo(this);
         dlgSistema.setVisible(true);
-        
+
     }
+
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -850,8 +849,10 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         jScrollPane3.setViewportView(tblUsuarios);
 
         btnEditarUsuario.setText("Editar usuario");
+        btnEditarUsuario.addActionListener(this::btnEditarUsuarioActionPerformed);
 
         btnEliminarUsuario.setText("Eliminar usuario");
+        btnEliminarUsuario.addActionListener(this::btnEliminarUsuarioActionPerformed);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -1148,23 +1149,23 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_btnColorFondoEditorActionPerformed
 
     private void imagenFondoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_imagenFondoActionPerformed
-        if(!haySesion()){
+        if (!haySesion()) {
             return;
         }
         JFileChooser fc = new JFileChooser();
         fc.setFileFilter(new FileNameExtensionFilter("Imagenes (jpg, png)", "jpg", "jpeg", "png"));
-        if(fc.showOpenDialog(this) != JFileChooser.APPROVE_OPTION){
+        if (fc.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
             return;
         }
         aplicarImagenFondo(fc.getSelectedFile().getAbsolutePath());
-        if(rutaImagenFondo.isEmpty()){
+        if (rutaImagenFondo.isEmpty()) {
             JOptionPane.showMessageDialog(this, "No se pudo cargar la imagen.");
         }
         guardarConfigUsuario();
     }//GEN-LAST:event_imagenFondoActionPerformed
 
     private void quitarImagenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_quitarImagenActionPerformed
-        if(!haySesion()){
+        if (!haySesion()) {
             return;
         }
         aplicarImagenFondo("");
@@ -1172,17 +1173,17 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_quitarImagenActionPerformed
 
     private void fuenteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fuenteActionPerformed
-        if(!haySesion()){
+        if (!haySesion()) {
             return;
         }
         cmbFuentePantalla.setSelectedItem(fuenteNombre);
         cmbTamanoPantalla.setSelectedItem("" + fuenteTamano);
-        if(fuenteEstilo== Font.BOLD){
+        if (fuenteEstilo == Font.BOLD) {
             rbNegritaPantalla.setSelected(true);
-        }else if(fuenteEstilo == Font.ITALIC){
+        } else if (fuenteEstilo == Font.ITALIC) {
             rbCursivaPantalla.setSelected(true);
         }
-        
+
         dlgFuente.setSize(420, 320);
         dlgFuente.setLocationRelativeTo(this);
         dlgFuente.setVisible(true);
@@ -1190,7 +1191,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
     private void btnColorFuenteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnColorFuenteActionPerformed
         Color elegido = JColorChooser.showDialog(dlgFuente, "Seleccione un color", fuenteColor);
-        if(elegido != null){
+        if (elegido != null) {
             fuenteColor = elegido;
             aplicarFuentePantalla();
             guardarConfigUsuario();
@@ -1200,11 +1201,11 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private void btnAplicarFuenteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnAplicarFuenteMouseClicked
         fuenteNombre = (String) cmbFuentePantalla.getSelectedItem();
         fuenteTamano = Integer.parseInt((String) cmbTamanoPantalla.getSelectedItem());
-        if(rbNegritaPantalla.isSelected()){
+        if (rbNegritaPantalla.isSelected()) {
             fuenteEstilo = Font.BOLD;
-        }else if(rbCursivaPantalla.isSelected()){
+        } else if (rbCursivaPantalla.isSelected()) {
             fuenteEstilo = Font.ITALIC;
-        }else{
+        } else {
             fuenteEstilo = Font.PLAIN;
         }
         aplicarFuentePantalla();
@@ -1213,7 +1214,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_btnAplicarFuenteMouseClicked
 
     private void nuevaConfigActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nuevaConfigActionPerformed
-        if(!haySesion()){
+        if (!haySesion()) {
             return;
         }
         aplicarConfigPorDefecto();
@@ -1221,49 +1222,111 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_nuevaConfigActionPerformed
 
     private void guardarConfigActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_guardarConfigActionPerformed
-        if(!haySesion()){
+        if (!haySesion()) {
             return;
         }
         JFileChooser fc = new JFileChooser();
         fc.setFileFilter(new FileNameExtensionFilter("Configuración (*.bin)", "bin"));
-        if(fc.showSaveDialog(this) != JFileChooser.APPROVE_OPTION){
+        if (fc.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
             return;
         }
         File destino = fc.getSelectedFile();
-        if(!destino.getName().toLowerCase().endsWith(".bin")){
+        if (!destino.getName().toLowerCase().endsWith(".bin")) {
             destino = new File(destino.getAbsolutePath() + ".bin");
         }
         guardarConfig(destino);
     }//GEN-LAST:event_guardarConfigActionPerformed
 
     private void cargarConfigActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cargarConfigActionPerformed
-        if(!haySesion()){
+        if (!haySesion()) {
             return;
         }
         JFileChooser fc = new JFileChooser();
         fc.setFileFilter(new FileNameExtensionFilter("Configuración (*.bin)", "bin"));
-        if(fc.showSaveDialog(this) != JFileChooser.APPROVE_OPTION){
+        if (fc.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
             return;
         }
-        if(cargarConfig(fc.getSelectedFile())){
+        if (cargarConfig(fc.getSelectedFile())) {
             guardarConfigUsuario();
-        }else{
+        } else {
             JOptionPane.showMessageDialog(this, "El archivo no es una configuración válida.");
         }
     }//GEN-LAST:event_cargarConfigActionPerformed
 
     private void btnSistemaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSistemaActionPerformed
-        if(!haySesion()){
+        if (!haySesion()) {
             return;
         }
         abrirSistema();
-        
+
     }//GEN-LAST:event_btnSistemaActionPerformed
 
     private void btnActualizarInfoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarInfoActionPerformed
         cargarTablaInfo();
         cargarTablaUsuarios();
     }//GEN-LAST:event_btnActualizarInfoActionPerformed
+
+    private void btnEditarUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarUsuarioActionPerformed
+        if (usuarioActual.getTipo() != 0) {
+            return;
+        }
+        
+        int fila = tblUsuarios.getSelectedRow();
+        if(fila < 0){
+            JOptionPane.showMessageDialog(dlgSistema, "Selecciona un usuario de la tabla.");
+            return;
+        }
+        Usuario u = usuario.get(fila);
+        String nuevoNombre = JOptionPane.showInputDialog(dlgSistema, "Nuevo nombre de usuario:", u.getNombre());
+        if(nuevoNombre == null){
+            return;
+        }
+        String nuevaContrasena = JOptionPane.showInputDialog(dlgSistema, "Nueva contraseña:", u.getContrasena());
+        if(nuevaContrasena == null){
+            return;
+        }
+        nuevoNombre = nuevoNombre.trim();
+        if(nuevoNombre.isEmpty() || nuevaContrasena.isEmpty()){
+            JOptionPane.showMessageDialog(dlgSistema, "El usuario y la contraseña no pueden quedar vacíos.");
+            return;
+        }
+        Usuario otro = buscarUsuario(nuevoNombre);
+        if(otro != null && otro != u){
+            JOptionPane.showMessageDialog(dlgSistema, "Ese nombre de usuario ya existe.");
+            return;
+        }
+        String nombreViejo = u.getNombre();
+        u.setNombre(nuevoNombre);
+        u.setContrasena(nuevaContrasena);
+        renombrarSiExiste(archivoConfig(nombreViejo), archivoConfig(nuevoNombre));
+        renombrarSiExiste(carpetaUsuario(nombreViejo), carpetaUsuario(nuevoNombre));
+        setTitle("Mini OS - " + usuarioActual.getNombre());
+        cargarTablaInfo();
+        cargarTablaUsuarios();
+    }//GEN-LAST:event_btnEditarUsuarioActionPerformed
+
+    private void btnEliminarUsuarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarUsuarioActionPerformed
+        if(usuarioActual.getTipo() != 0){
+            return;
+        }
+        int fila = tblUsuarios.getSelectedRow();
+        if(fila < 0){
+            JOptionPane.showMessageDialog(dlgSistema, "Selecciona un usuario de la tabla.");
+            return;
+        }
+        Usuario u = usuario.get(fila);
+        if(u == usuarioActual){
+            JOptionPane.showMessageDialog(dlgSistema, "No puedes eliminar tu propia cuenta.");
+            return;
+        }
+        int r = JOptionPane.showConfirmDialog(dlgSistema, "¿Eliminar a " + u.getNombre() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
+        if(r != JOptionPane.YES_OPTION){
+            return;
+        }
+        archivoConfig(u.getNombre()).delete();
+        usuario.remove(u);
+        cargarTablaUsuarios();
+    }//GEN-LAST:event_btnEliminarUsuarioActionPerformed
 
     /**
      * @param args the command line arguments
