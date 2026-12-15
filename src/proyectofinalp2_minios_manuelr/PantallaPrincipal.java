@@ -22,6 +22,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.DefaultTreeModel;
+import javax.swing.tree.TreePath;
 
 /**
  *
@@ -207,6 +208,21 @@ public class PantallaPrincipal extends javax.swing.JFrame {
             }
         }
         return nodo;
+    }
+    
+    private void cargarArbol(){
+        trArchivos.setModel(new DefaultTreeModel(crearNodo(carpetaRaiz)));
+        for (int i = 0; i < trArchivos.getRowCount(); i++) {
+            trArchivos.expandRow(i);
+        }
+    }
+    
+    private File archivoDeRuta(TreePath ruta){
+        File f = carpetaRaiz.getParentFile();
+        for(Object parte : ruta.getPath()){
+            f = new File(f, parte.toString());
+        }
+        return f;
     }
     
     private void cargarTablaArchivos(File carpeta){
@@ -983,10 +999,13 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         jScrollPane5.setViewportView(tblArchivos);
 
         btnNuevaCarpeta.setText("Nueva carpeta");
+        btnNuevaCarpeta.addActionListener(this::btnNuevaCarpetaActionPerformed);
 
         btnEliminarArchivo.setText("Eliminar archivo");
+        btnEliminarArchivo.addActionListener(this::btnEliminarArchivoActionPerformed);
 
         btnActualizarArchivos.setText("Actualizar archivos");
+        btnActualizarArchivos.addActionListener(this::btnActualizarArchivosActionPerformed);
 
         javax.swing.GroupLayout dlgArchivosLayout = new javax.swing.GroupLayout(dlgArchivos.getContentPane());
         dlgArchivos.getContentPane().setLayout(dlgArchivosLayout);
@@ -1457,8 +1476,60 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_btnEliminarUsuarioActionPerformed
 
     private void trArchivosValueChanged(javax.swing.event.TreeSelectionEvent evt) {//GEN-FIRST:event_trArchivosValueChanged
-        // TODO add your handling code here:
+        TreePath ruta = trArchivos.getSelectionPath();
+        if(ruta == null){
+            return;
+        }
+        File elegido = archivoDeRuta(ruta);
+        if(elegido.isDirectory()){
+            carpetaActual = elegido;
+        }else{
+            carpetaActual = elegido.getParentFile();
+        }
+        cargarTablaArchivos(carpetaActual);
     }//GEN-LAST:event_trArchivosValueChanged
+
+    private void btnNuevaCarpetaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevaCarpetaActionPerformed
+        String nombre = JOptionPane.showInputDialog(dlgArchivos, "Nombre de la nueva carpeta:");
+        if(nombre == null){
+            return;
+        }
+        nombre = nombre.trim();
+        if(nombre.isEmpty()){
+            JOptionPane.showMessageDialog(dlgArchivos, "Escribe un nombre.");
+            return;
+        }
+        File nueva = new File(carpetaActual, nombre);
+        if(nueva.exists()){
+            JOptionPane.showMessageDialog(dlgArchivos, "Ya existe un elemento con ese nombre.");
+            return;
+        }
+        if(nueva.mkdir()){
+            refrescarExplorador();
+        }else{
+            JOptionPane.showMessageDialog(dlgArchivos, "No se pudo crear la carpeta. Revisa el nombre.");
+        }
+    }//GEN-LAST:event_btnNuevaCarpetaActionPerformed
+
+    private void btnEliminarArchivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarArchivoActionPerformed
+        int fila = tblArchivos.getSelectedRow();
+        if(fila < 0){
+            JOptionPane.showMessageDialog(dlgArchivos, "Selecciona un elemento de la tabla.");
+            return;
+        }
+        String nombre = (String) tblArchivos.getValueAt(fila, 0);
+        File objetivo = new File(carpetaActual, nombre);
+        int r = JOptionPane.showConfirmDialog(dlgArchivos , "¿Eliminar " + nombre + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
+        if(r != JOptionPane.YES_OPTION){
+            return;
+        }else{
+            JOptionPane.showMessageDialog(dlgArchivos, "No se pudo eliminar. Si es una carpeta, debe estar vacía.");
+        }
+    }//GEN-LAST:event_btnEliminarArchivoActionPerformed
+
+    private void btnActualizarArchivosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarArchivosActionPerformed
+        refrescarExplorador();
+    }//GEN-LAST:event_btnActualizarArchivosActionPerformed
 
     /**
      * @param args the command line arguments

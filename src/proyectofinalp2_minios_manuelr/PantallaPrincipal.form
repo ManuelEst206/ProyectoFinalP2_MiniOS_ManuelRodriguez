@@ -944,16 +944,25 @@
           <Properties>
             <Property name="text" type="java.lang.String" value="Nueva carpeta"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnNuevaCarpetaActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnEliminarArchivo">
           <Properties>
             <Property name="text" type="java.lang.String" value="Eliminar archivo"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnEliminarArchivoActionPerformed"/>
+          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="btnActualizarArchivos">
           <Properties>
             <Property name="text" type="java.lang.String" value="Actualizar archivos"/>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnActualizarArchivosActionPerformed"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>
