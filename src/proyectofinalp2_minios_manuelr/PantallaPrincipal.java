@@ -37,10 +37,10 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     File carpetaRaiz;
     File carpetaActual;
     String rutaImagenFondo = "";
-    String fuenteNombre = "Arial";
+    String fuenteNombre = "Segoe UI";
     int fuenteEstilo = Font.PLAIN;
     int fuenteTamano = 12;
-    Color fuenteColor = Color.WHITE;
+    Color fuenteColor = Color.BLACK;
     Color colorFondoDefecto;
     Color colorBarraDefecto;
 
@@ -50,8 +50,8 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     public PantallaPrincipal() {
         initComponents();
         setLocationRelativeTo(null);
-        colorFondoDefecto = lblFondo.getBackground();
-        colorBarraDefecto = mbrPrincipal.getBackground();
+        colorFondoDefecto = new Color(8, 112, 193);
+        colorBarraDefecto = new Color(9, 91, 172);
 
         usuario = new ArrayList<Usuario>();
         usuario.add(new Usuario("Manuel", "1234", 0));
@@ -175,10 +175,14 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
         btnEditor.setFont(f);
         btnArchivos.setFont(f);
+        btnSistema.setFont(f);
         miCuenta.setFont(f);
         miCrearCuenta.setFont(f);
         miIniciarCuenta.setFont(f);
         miCerrarCuenta.setFont(f);
+        miEditor.setFont(f);
+        miArchivos.setFont(f);
+        miSistema.setFont(f);
         btnEditor.setForeground(fuenteColor);
         btnArchivos.setForeground(fuenteColor);
         miCuenta.setForeground(fuenteColor);
@@ -190,6 +194,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         carpetaRaiz = carpetaUsuario(usuarioActual.getNombre());
         carpetaRaiz.mkdirs();
         carpetaActual = carpetaRaiz;
+        refrescarExplorador();
         dlgArchivos.setSize(900, 603);
         dlgArchivos.setLocationRelativeTo(this);
         dlgArchivos.setVisible(true);
@@ -285,8 +290,20 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         if (ruta.isEmpty()) {
             return;
         }
-        ImageIcon original = new ImageIcon(ruta);
-        if (original.getIconWidth() <= 0) {
+        ImageIcon original;
+        
+        if (ruta.startsWith("/")) {
+            java.net.URL recurso = getClass().getResource(ruta);
+            if(recurso == null){
+                JOptionPane.showMessageDialog(this, "No se encontro la imagen: " + ruta);
+                return;
+            }
+            original = new ImageIcon(recurso);
+        }else{
+            original = new ImageIcon(ruta);
+        }
+        if(original.getIconWidth() <= 0){
+            JOptionPane.showMessageDialog(this, "No se pudo leer la imagen: " + ruta);
             return;
         }
         Image ajustada = original.getImage().getScaledInstance(lblFondo.getWidth(), lblFondo.getHeight(), Image.SCALE_SMOOTH);
@@ -306,11 +323,11 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private void aplicarConfigPorDefecto() {
         lblFondo.setBackground(colorFondoDefecto);
         mbrPrincipal.setBackground(colorBarraDefecto);
-        aplicarImagenFondo("");
-        fuenteNombre = "Arial";
+        aplicarImagenFondo("/Imagenes/Fondo default.png");
+        fuenteNombre = "Segoe UI";
         fuenteEstilo = Font.PLAIN;
         fuenteTamano = 12;
-        fuenteColor = Color.WHITE;
+        fuenteColor = Color.BLACK;
         aplicarFuentePantalla();
     }
 
@@ -505,6 +522,10 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         miCrearCuenta = new javax.swing.JMenuItem();
         miIniciarCuenta = new javax.swing.JMenuItem();
         miCerrarCuenta = new javax.swing.JMenuItem();
+        miSalirOS = new javax.swing.JMenuItem();
+        miEditor = new javax.swing.JMenu();
+        miArchivos = new javax.swing.JMenu();
+        miSistema = new javax.swing.JMenu();
 
         colorFondo.setText("Color de fondo");
         colorFondo.addActionListener(this::colorFondoActionPerformed);
@@ -1049,23 +1070,36 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         pnlEscritorio.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         btnArchivos.setBackground(new java.awt.Color(30, 30, 30));
-        btnArchivos.setForeground(new java.awt.Color(30, 30, 30));
-        btnArchivos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/ArchivoIcon.png"))); // NOI18N
+        btnArchivos.setForeground(new java.awt.Color(255, 255, 255));
+        btnArchivos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Icono Archivo -clean.png"))); // NOI18N
         btnArchivos.setText("Archivos");
+        btnArchivos.setBorderPainted(false);
+        btnArchivos.setContentAreaFilled(false);
+        btnArchivos.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnArchivos.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
         btnArchivos.addActionListener(this::btnArchivosActionPerformed);
-        pnlEscritorio.add(btnArchivos, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 130, 70, 70));
+        pnlEscritorio.add(btnArchivos, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 170, 100, 120));
 
         btnEditor.setBackground(new java.awt.Color(255, 255, 255));
-        btnEditor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/papelIcon.png"))); // NOI18N
+        btnEditor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Icono editor 3-clean_1.png"))); // NOI18N
         btnEditor.setText("Editor");
+        btnEditor.setBorder(null);
+        btnEditor.setBorderPainted(false);
+        btnEditor.setContentAreaFilled(false);
+        btnEditor.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnEditor.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
         btnEditor.addActionListener(this::btnEditorActionPerformed);
-        pnlEscritorio.add(btnEditor, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 70, 70));
+        pnlEscritorio.add(btnEditor, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 100, 150));
 
         btnSistema.setBackground(new java.awt.Color(30, 30, 30));
-        btnSistema.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Sistema2.png"))); // NOI18N
-        btnSistema.setText("jButton1");
+        btnSistema.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Icono Sistema -clean.png"))); // NOI18N
+        btnSistema.setText("Sistema");
+        btnSistema.setBorderPainted(false);
+        btnSistema.setContentAreaFilled(false);
+        btnSistema.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnSistema.setVerticalTextPosition(javax.swing.SwingConstants.BOTTOM);
         btnSistema.addActionListener(this::btnSistemaActionPerformed);
-        pnlEscritorio.add(btnSistema, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 220, 70, 70));
+        pnlEscritorio.add(btnSistema, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 310, 100, 120));
 
         lblFondo.setOpaque(true);
         lblFondo.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -1073,10 +1107,12 @@ public class PantallaPrincipal extends javax.swing.JFrame {
                 lblFondoMouseClicked(evt);
             }
         });
-        pnlEscritorio.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 890, 590));
+        pnlEscritorio.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 900, 600));
+
+        mbrPrincipal.setPreferredSize(new java.awt.Dimension(101, 44));
 
         miCuenta.setForeground(new java.awt.Color(0, 0, 0));
-        miCuenta.setText("Cuenta");
+        miCuenta.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/My_cat_logo_mini.png"))); // NOI18N
 
         miCrearCuenta.setText("Crear cuenta");
         miCrearCuenta.addActionListener(this::miCrearCuentaActionPerformed);
@@ -1090,7 +1126,35 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         miCerrarCuenta.addActionListener(this::miCerrarCuentaActionPerformed);
         miCuenta.add(miCerrarCuenta);
 
+        miSalirOS.setText("Salir del OS");
+        miSalirOS.addActionListener(this::miSalirOSActionPerformed);
+        miCuenta.add(miSalirOS);
+
         mbrPrincipal.add(miCuenta);
+
+        miEditor.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Icono editor 3-min.png"))); // NOI18N
+        miEditor.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                miEditorMouseClicked(evt);
+            }
+        });
+        mbrPrincipal.add(miEditor);
+
+        miArchivos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Icono Archivo -min.png"))); // NOI18N
+        miArchivos.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                miArchivosMouseClicked(evt);
+            }
+        });
+        mbrPrincipal.add(miArchivos);
+
+        miSistema.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Icono Sistema -min.png"))); // NOI18N
+        miSistema.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                miSistemaMouseClicked(evt);
+            }
+        });
+        mbrPrincipal.add(miSistema);
 
         setJMenuBar(mbrPrincipal);
 
@@ -1098,29 +1162,15 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(pnlEscritorio, javax.swing.GroupLayout.DEFAULT_SIZE, 890, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(pnlEscritorio, javax.swing.GroupLayout.PREFERRED_SIZE, 902, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(pnlEscritorio, javax.swing.GroupLayout.DEFAULT_SIZE, 590, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(pnlEscritorio, javax.swing.GroupLayout.PREFERRED_SIZE, 602, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void btnArchivosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnArchivosActionPerformed
-        if (!haySesion()) {
-            return;
-        }
-        abrirExplorador();
-        
-    }//GEN-LAST:event_btnArchivosActionPerformed
 //Esto permite que se pueda cambiar el color del fondo
     private void colorFondoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_colorFondoActionPerformed
         if (!haySesion()) {
@@ -1180,19 +1230,6 @@ public class PantallaPrincipal extends javax.swing.JFrame {
             guardarConfigUsuario();
         }
     }//GEN-LAST:event_colorBarraActionPerformed
-//Abre un popup para personalizar la barra y el fondo.
-    private void lblFondoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblFondoMouseClicked
-        if (evt.getButton() == MouseEvent.BUTTON1) {
-            System.out.println("IZQ");
-        } else if (evt.getButton() == MouseEvent.BUTTON2) {
-            System.out.println("SCROLL");
-        } else if (evt.getButton() == MouseEvent.BUTTON3) {
-            System.out.println("DERECHO");
-            int x = evt.getX();
-            int y = evt.getY();
-            popPersonalizar.show(lblFondo, x, y);
-        }
-    }//GEN-LAST:event_lblFondoMouseClicked
 
     private void pwdNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pwdNuevoActionPerformed
         // TODO add your handling code here:
@@ -1239,15 +1276,6 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private void btnCancelarCrearMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnCancelarCrearMouseClicked
         dlgCrearUsuario.setVisible(false);
     }//GEN-LAST:event_btnCancelarCrearMouseClicked
-
-    private void btnEditorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditorActionPerformed
-        if (!haySesion()) {
-            return;
-        }
-        dlgEditorTexto.setSize(700, 500);
-        dlgEditorTexto.setLocationRelativeTo(this);
-        dlgEditorTexto.setVisible(true);
-    }//GEN-LAST:event_btnEditorActionPerformed
 
     private void btnNuevoEditorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNuevoEditorActionPerformed
         limpiarEditor();
@@ -1400,14 +1428,6 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_cargarConfigActionPerformed
 
-    private void btnSistemaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSistemaActionPerformed
-        if (!haySesion()) {
-            return;
-        }
-        abrirSistema();
-
-    }//GEN-LAST:event_btnSistemaActionPerformed
-
     private void btnActualizarInfoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarInfoActionPerformed
         cargarTablaInfo();
         cargarTablaUsuarios();
@@ -1531,6 +1551,71 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         refrescarExplorador();
     }//GEN-LAST:event_btnActualizarArchivosActionPerformed
 
+//Abre un popup para personalizar la barra y el fondo.
+    private void lblFondoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblFondoMouseClicked
+        if (evt.getButton() == MouseEvent.BUTTON1) {
+            System.out.println("IZQ");
+        } else if (evt.getButton() == MouseEvent.BUTTON2) {
+            System.out.println("SCROLL");
+        } else if (evt.getButton() == MouseEvent.BUTTON3) {
+            System.out.println("DERECHO");
+            int x = evt.getX();
+            int y = evt.getY();
+            popPersonalizar.show(lblFondo, x, y);
+        }
+    }//GEN-LAST:event_lblFondoMouseClicked
+
+    private void btnSistemaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSistemaActionPerformed
+        if (!haySesion()) {
+            return;
+        }
+        abrirSistema();
+    }//GEN-LAST:event_btnSistemaActionPerformed
+
+    private void btnEditorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditorActionPerformed
+        if (!haySesion()) {
+            return;
+        }
+        dlgEditorTexto.setSize(700, 500);
+        dlgEditorTexto.setLocationRelativeTo(this);
+        dlgEditorTexto.setVisible(true);
+    }//GEN-LAST:event_btnEditorActionPerformed
+
+    private void btnArchivosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnArchivosActionPerformed
+        if (!haySesion()) {
+            return;
+        }
+        abrirExplorador();
+
+    }//GEN-LAST:event_btnArchivosActionPerformed
+
+    private void miArchivosMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_miArchivosMouseClicked
+        if (!haySesion()) {
+            return;
+        }
+        abrirExplorador();
+    }//GEN-LAST:event_miArchivosMouseClicked
+
+    private void miSistemaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_miSistemaMouseClicked
+        if (!haySesion()) {
+            return;
+        }
+        abrirSistema();
+    }//GEN-LAST:event_miSistemaMouseClicked
+
+    private void miSalirOSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miSalirOSActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_miSalirOSActionPerformed
+
+    private void miEditorMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_miEditorMouseClicked
+        if (!haySesion()) {
+            return;
+        }
+        dlgEditorTexto.setSize(700, 500);
+        dlgEditorTexto.setLocationRelativeTo(this);
+        dlgEditorTexto.setVisible(true);
+    }//GEN-LAST:event_miEditorMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -1616,10 +1701,14 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private javax.swing.JLabel lblCargando;
     private javax.swing.JLabel lblFondo;
     private javax.swing.JMenuBar mbrPrincipal;
+    private javax.swing.JMenu miArchivos;
     private javax.swing.JMenuItem miCerrarCuenta;
     private javax.swing.JMenuItem miCrearCuenta;
     private javax.swing.JMenu miCuenta;
+    private javax.swing.JMenu miEditor;
     private javax.swing.JMenuItem miIniciarCuenta;
+    private javax.swing.JMenuItem miSalirOS;
+    private javax.swing.JMenu miSistema;
     private javax.swing.JMenuItem nuevaConfig;
     private javax.swing.JProgressBar pgbCarga;
     private javax.swing.JPanel pnlEscritorio;
