@@ -1418,7 +1418,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         }
         JFileChooser fc = new JFileChooser();
         fc.setFileFilter(new FileNameExtensionFilter("Configuración (*.bin)", "bin"));
-        if (fc.showSaveDialog(this) != JFileChooser.APPROVE_OPTION) {
+        if (fc.showOpenDialog(this) != JFileChooser.APPROVE_OPTION) {
             return;
         }
         if (cargarConfig(fc.getSelectedFile())) {
@@ -1542,8 +1542,12 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         int r = JOptionPane.showConfirmDialog(dlgArchivos , "¿Eliminar " + nombre + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
         if(r != JOptionPane.YES_OPTION){
             return;
+        }
+        if(objetivo.delete()){
+            refrescarExplorador();
+            JOptionPane.showMessageDialog(dlgArchivos, "Elemento eliminado.");
         }else{
-            JOptionPane.showMessageDialog(dlgArchivos, "No se pudo eliminar. Si es una carpeta, debe estar vacía.");
+            JOptionPane.showMessageDialog(dlgArchivos, "No se puede eliminar. Las carptetas deben estar vacías.");
         }
     }//GEN-LAST:event_btnEliminarArchivoActionPerformed
 
