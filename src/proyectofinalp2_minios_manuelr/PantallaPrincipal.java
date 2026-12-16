@@ -183,9 +183,15 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         miEditor.setFont(f);
         miArchivos.setFont(f);
         miSistema.setFont(f);
+        miSalirOS.setFont(f);
         btnEditor.setForeground(fuenteColor);
         btnArchivos.setForeground(fuenteColor);
+        btnSistema.setForeground(fuenteColor);
         miCuenta.setForeground(fuenteColor);
+        miCrearCuenta.setForeground(fuenteColor);
+        miIniciarCuenta.setForeground(fuenteColor);
+        miCerrarCuenta.setForeground(fuenteColor);
+        miSalirOS.setForeground(fuenteColor);
     }
     
     //Metodos para las acciones y funciones del explorador de archivos
